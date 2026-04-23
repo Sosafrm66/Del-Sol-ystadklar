@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "wF6fOgI7ayOPJuTc-P4xs"
+uri = "file://artifacts/delsol/public/images/hero.png"
+type = "image"
+title = "Hero dramatic beauty model"
+
+[[generated]]
+id = "661t50YOIqLSOmpGfbtCG"
+uri = "file://artifacts/delsol/public/images/treatments.png"
+type = "image"
+title = "Treatments luxury skincare"
+
+[[generated]]
+id = "MzHBrewoYx1l7Q9ujFH5i"
+uri = "file://artifacts/delsol/public/images/about.png"
+type = "image"
+title = "About clinic portrait"
+
+[[generated]]
+id = "AFlyqFyKE-IwumVxoiF0v"
+uri = "file://artifacts/delsol/public/images/gallery-1.png"
+type = "image"
+title = "Gallery flawless skin"
+
+[[generated]]
+id = "mIJUtTQMyUDwMOgzwgTqA"
+uri = "file://artifacts/delsol/public/images/gallery-2.png"
+type = "image"
+title = "Gallery beauty product"

@@ -16,6 +16,16 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### DelSol Skönhetsvård (`artifacts/delsol`)
+- **Type**: react-vite, presentation-only (no backend)
+- **Preview path**: `/`
+- **Description**: High-fashion editorial luxury beauty clinic website for DelSol Skönhetsvård in Ystad, Sweden
+- **Design**: Vogue/Balenciaga/Aesop inspired — gold (#C9A84C) and black (#0A0A0A) palette on cream (#F5F0E8) background, Playfair Display serif headlines (80–140px), Inter sans-serif body, Framer Motion animations, parallax scrolling
+- **Images**: 5 AI-generated cinematic beauty images in `public/images/`
+- **Sections**: Hero, Philosophy, Treatments, About, Editorial Quote, Gallery, Contact/Booking, Footer
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
