@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import treatmentsVideo from "@assets/SnapInsta.to_AQP_yyjOirEhPiD9Qrw-DnNWS_wJ_ENqkaq07ebs90ZZZzEln_1776954956102.mp4";
 
 const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -225,10 +226,13 @@ const Treatments = () => {
           transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
           className="relative w-full h-[50vw] min-h-[280px] max-h-[600px] md:h-[80vh] md:max-h-none md:sticky md:top-24"
         >
-          <img
-            src="/images/treatments.png"
-            alt="Skönhetsbehandlingar på DelSol Klinik"
-            className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+          <video
+            src={treatmentsVideo}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
           />
         </motion.div>
 
