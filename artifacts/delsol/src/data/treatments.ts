@@ -9,32 +9,10 @@ export interface Treatment {
   duration: string;
   suitable: string;
   aftercare: string;
+  services?: { name: string; duration: string; price: string }[];
 }
 
 export const treatments: Treatment[] = [
-  {
-    slug: "ansiktsbehandling",
-    title: "Ansiktsbehandling",
-    tagline: "Skräddarsydd hudvård för varaktig lyster.",
-    heroImage: "/images/gallery-1.png",
-    intro:
-      "En ansiktsbehandling på DelSol är aldrig generisk. Vi börjar med en djupgående hudanalys och skapar sedan en behandling som är helt anpassad efter din huds unika behov.",
-    description:
-      "Vår ansiktsbehandling kombinerar klinisk kunskap med lyxiga produkter för att rengöra, återfukta och revitalisera din hud på djupet. Oavsett om din hud behöver intensiv fuktgivning, porrengöring, ljusning eller anti-aging — anpassar vi varje steg efter dig. Behandlingen inkluderar rengöring, exfoliering, ångbehandling, extraktion, mask och avslutande hudvård.",
-    benefits: [
-      "Djuprengöring och porrefinning",
-      "Intensiv fuktgivning och lyster",
-      "Förbättrad hudstruktur och ton",
-      "Anti-aging och förebyggande hudvård",
-      "Omedelbart synliga resultat",
-      "Skräddarsydd efter din hudtyp",
-    ],
-    duration: "60–90 minuter",
-    suitable:
-      "Passar alla hudtyper. Rekommenderas som löpande underhåll var 4–6:e vecka.",
-    aftercare:
-      "Undvik direkt solexponering de närmaste 24 timmarna. Använd solskydd och fuktkräm dagligen för att förlänga resultaten.",
-  },
   {
     slug: "botox-fillers",
     title: "Botox & Fillers",
@@ -43,89 +21,114 @@ export const treatments: Treatment[] = [
     intro:
       "Vårt mål är aldrig att förändra vem du är — utan att lyfta fram den bästa versionen av dig. Botox och fillers är kraftfulla verktyg när de används med precision och respekt för dina naturliga drag.",
     description:
-      "Botox är ett medicinskt godkänt preparat som tillfälligt relaxar muskler för att mjuka upp rynkor och linjer. Fillers används för att återge volym, forma konturer och skapa balans i ansiktet. På DelSol utför vi dessa behandlingar med stor noggrannhet — varje injektion är placerad med syfte och finesse för att ge ett naturligt, harmoniskt resultat som inte avslöjar sig självt.",
+      "Botox är ett medicinskt godkänt preparat som tillfälligt relaxar muskler för att mjuka upp rynkor och linjer. Fillers används för att återge volym, forma konturer och skapa balans i ansiktet. Vi erbjuder allt från enstaka behandlingsområden till kompletta lyxpaket — varje injektion placerad med syfte och finesse för ett naturligt, harmoniskt resultat. Vi använder Revolax, Stylage och Restylane, och erbjuder även borttagning av fillers med Hyalase.",
     benefits: [
       "Mjukning av dynamiska rynkor och linjer",
-      "Återställd volym i kinder och läppar",
+      "Återställd volym i kinder, läppar och haka",
       "Förbättrad ansiktssymmetri och konturering",
-      "Lyft av ögonbryn och käklinje",
-      "Snabba och minimalt invasiva ingrepp",
-      "Naturliga, subtila resultat",
+      "Tear trough — reducering av mörka ringar under ögonen",
+      "Kompletta lyxpaket med botox och fillers",
+      "Borttagning av oönskade fillers med Hyalase",
     ],
     duration: "30–60 minuter",
     suitable:
       "Rekommenderas för vuxna som önskar förebygga eller minska synliga åldringstecken. Konsultation krävs alltid innan behandling.",
     aftercare:
-      "Undvik träning, alkohol och direkt värme under 24 timmar. Ligg inte ner de första 4 timmarna. Håll dig upprätt och massera inte det behandlade området.",
-  },
-  {
-    slug: "kemisk-peeling",
-    title: "Kemisk Peeling",
-    tagline: "Cellförnyelse på djupet.",
-    heroImage: "/images/treatments.png",
-    intro:
-      "Kemisk peeling är en av de mest effektiva metoderna för att förbättra hudens struktur, ton och lyster. Genom att applicera en noggrannt utvald syralösning stimulerar vi hudens naturliga förnyelseprocess.",
-    description:
-      "Vid en kemisk peeling appliceras en syralösning — oftast AHA (glykolsyra, mjölksyra), BHA (salicylsyra) eller TCA — som löser upp döda hudceller och stimulerar kollagenproduktionen. Resultatet är jämnare, klarare och yngre hud. Vi erbjuder allt från milda ytpeelings för känslig hud till djupare kliniska peelings för mer markanta hudproblem.",
-    benefits: [
-      "Jämnare hudton och klarare hy",
-      "Reducering av pigmentfläckar och melasma",
-      "Minimering av acneärr och pormaskar",
-      "Stimulering av kollagen för stramare hud",
-      "Mjukare, mer strålande hudstruktur",
-      "Effektiv mot finlinjer och ytliga rynkor",
+      "Undvik träning, alkohol och direkt värme under 24 timmar. Ligg inte ner de första 4 timmarna. Massera inte det behandlade området.",
+    services: [
+      { name: "Fillers 0,5ml", duration: "30 min", price: "2 000 kr" },
+      { name: "Fillers (Revolax 1,1ml / Stylage M)", duration: "30 min", price: "2 500 kr" },
+      { name: "Fillers Restylane", duration: "30 min", price: "2 800 kr" },
+      { name: "Tear trough", duration: "30 min", price: "3 000 kr" },
+      { name: "Fillers paket 5ml (kindben, haka, läppar, käkben)", duration: "60 min", price: "10 000 kr" },
+      { name: "Mini lyx paket (3 område botox + 1ml fillers)", duration: "35 min", price: "5 500 kr" },
+      { name: "Medium lyx paket (3 område botox + 2ml fillers)", duration: "35 min", price: "7 500 kr" },
+      { name: "Lyx paket (fullface botox + 2ml fillers)", duration: "40 min", price: "8 000 kr" },
+      { name: "Borttagning av fillers med Hyalase", duration: "30 min", price: "1 800 kr" },
     ],
-    duration: "45–60 minuter",
-    suitable:
-      "Passar de flesta hudtyper. Undvik om du är gravid, ammar eller nyligen använt isotretinoin. Solskydd är obligatoriskt efter behandlingen.",
-    aftercare:
-      "Huden kan vara röd och flagna i 3–7 dagar beroende på djup. Använd mild fuktkräm och solskydd SPF 50+ dagligen. Undvik sol och exfoliering under återhämtningen.",
   },
   {
-    slug: "laserbehandling",
-    title: "Laserbehandling",
-    tagline: "Precisionsinriktad hudföryngring med kliniska resultat.",
-    heroImage: "/images/gallery-2.png",
-    intro:
-      "Laserbehandling representerar den moderna skönhetsvårdens framkant — riktad energi som adresserar specifika hudproblem med en precision som inga andra metoder kan matcha.",
-    description:
-      "Vi använder avancerad laserteknik för att behandla ett brett spektrum av hudproblem: pigmentförändringar, ytliga blodkärl, rosacea, acneärr, hårborttagning och hudföryngring. Laser fungerar genom att rikta koncentrerat ljus mot specifika strukturer i huden — antingen melanin, hemoglobin eller vatten — utan att skada omgivande vävnad. Varje behandling är skräddarsydd efter din hudtyp och ditt mål.",
-    benefits: [
-      "Reducering av pigmentfläckar och åldersfläckar",
-      "Behandling av ytliga blodkärl och rosacea",
-      "Permanent hårborttagning",
-      "Hudföryngring och kollagenstimulering",
-      "Förbättring av acneärr och ojämn hudstruktur",
-      "Minimal återhämtningstid med moderna tekniker",
-    ],
-    duration: "30–90 minuter beroende på behandlingsområde",
-    suitable:
-      "Varierar beroende på lasertyp. Konsultation och hudbedömning krävs alltid innan behandling. Solbränd hud kan behöva vänta.",
-    aftercare:
-      "Huden kan vara röd och svullen i 24–72 timmar. Kyl med kallt vatten och undvik sol i minst 2 veckor. Solskydd SPF 50+ är obligatoriskt under och efter behandlingsperioden.",
-  },
-  {
-    slug: "hudvardsbehandlingar",
-    title: "Hudvårdsbehandlingar",
-    tagline: "Professionell hudvård anpassad efter din hudtyp och dina behov.",
+    slug: "skinbooster",
+    title: "Skinbooster",
+    tagline: "Djup återfuktning och kollagenstimulering inifrån.",
     heroImage: "/images/gallery-1.png",
     intro:
-      "Utöver våra signaturbehandlingar erbjuder vi ett brett utbud av specialiserade hudvårdsbehandlingar — varje behandling utformad för att adressera ett specifikt behov med maximal effekt.",
+      "Skinbooster-behandlingar tillför fukt och näring djupt in i huden — och stimulerar din huds egna processer för att bilda kollagen och elastin för varaktiga, strålande resultat.",
     description:
-      "Vårt hudvårdsutbud inkluderar bland annat: Microneedling för kollagenstimulering och ärrbehandling, LED-ljusterapi för hudens läkning och anti-aging, Hydrafacial för djuprengöring och fuktgivning, Dermaplaning för silkeslen hudyta och ökad produktabsorption, samt specialanpassade kurbehandlingar för acne, rosacea och känslig hud. Vi arbetar uteslutande med medicinskt testade produkter och beprövade metoder.",
+      "Vi erbjuder tre ledande skinbooster-produkter: Profhilo återställer nivån av hyaluronsyra, förbättrar hudens struktur, elasticitet och fuktbalans med en tydlig uppstramande verkan. Ejal 40 stimulerar hudceller att producera kollagen och elastin för fasthet och smidighet. Sunekos 200 kombinerar ren hyaluronsyra med en patenterad aminosyrablandning för att tillföra volym och stärka upp huden. Resultaten syns omedelbart och förbättras ytterligare under veckorna efter behandlingen.",
     benefits: [
-      "Skräddersydda lösningar för din specifika hudproblematik",
-      "Medicinskt testade produkter och metoder",
-      "Kombinationsbehandlingar för optimala resultat",
-      "Förebyggande och korrigerande hudvård",
-      "Behandlingar för alla hudtyper och åldrar",
-      "Expertis inom känslig hud och hudsjukdomar",
+      "Djup återfuktning och lyster inifrån",
+      "Stimulering av kollagen och elastin",
+      "Förbättrad hudstruktur, elasticitet och fasthet",
+      "Synliga resultat redan efter första behandlingen",
+      "Uppstramande och anti-age effekt",
+      "Skräddarsydda kurpaket för optimalt resultat",
     ],
-    duration: "45–120 minuter beroende på behandling",
+    duration: "30–45 minuter",
     suitable:
-      "Vi har behandlingar för alla — oavsett ålder, hudtyp eller hudproblem. Kontakta oss för en personlig konsultation och rekommendation.",
+      "Passar de flesta vuxna som vill förbättra hudens kvalitet och lyster. Rekommenderas som kur på 2–3 behandlingar.",
     aftercare:
-      "Varierar beroende på behandling. Din terapeut ger dig detaljerade råd för hemvård och uppföljning direkt efter din session.",
+      "Huden kan vara lätt röd och ha märken efter injektionspunkterna i 24–48 timmar. Undvik makeup och intensiv fysisk aktivitet samma dag.",
+    services: [
+      { name: "Ejal 40", duration: "30 min", price: "2 000 kr" },
+      { name: "Sunekos 200", duration: "30 min", price: "2 500 kr" },
+      { name: "Sunekos 200 × 2 behandlingar", duration: "30 min", price: "4 500 kr" },
+      { name: "Sunekos 200 × 3 behandlingar", duration: "30 min", price: "6 500 kr" },
+      { name: "Profhilo 2ml", duration: "45 min", price: "3 000 kr" },
+      { name: "Profhilo 2ml × 2 behandlingar", duration: "45 min", price: "5 500 kr" },
+    ],
+  },
+  {
+    slug: "prp",
+    title: "PRP-behandling",
+    tagline: "Din kropp egna kraftfulla läkning — aktiverad.",
+    heroImage: "/images/treatments.png",
+    intro:
+      "PRP — Platelet Rich Plasma — kallas ofta vampyrbehandling och använder ditt eget blods tillväxtfaktorer för att stimulera hårets tillväxt och hudens förnyelse på ett helt naturligt sätt.",
+    description:
+      "Vid en PRP-behandling tas ett litet blodprov från dig. Blodet centrifugeras för att separera plasman som är rik på tillväxtfaktorer — så kallat PRP. Detta injiceras sedan med tunna, fina nålar i det behandlade området. För hårbehandling injiceras PRP längs hårfästet för att stimulera hårsäckarnas aktivitet och minska håravfall. Behandlingen är skonsam och utan större obehag.",
+    benefits: [
+      "Stimulering av hårtillväxt längs hårfästet",
+      "Reducering av håravfall",
+      "Helt naturligt — med din egna tillväxtfaktorer",
+      "Minimal risk för allergiska reaktioner",
+      "Skonsam behandling med tunna nålar",
+      "Synliga resultat efter 2–3 behandlingar",
+    ],
+    duration: "60 minuter",
+    suitable:
+      "Rekommenderas för dig som vill behandla håravfall eller tunnt hår. Konsultation rekommenderas för att bedöma lämplighet.",
+    aftercare:
+      "Undvik att tvätta håret och undvik intensiv sol de första 24 timmarna. Håll behandlingsområdet rent och torrt.",
+    services: [
+      { name: "PRP (vampyrbehandling) hår", duration: "60 min", price: "2 500 kr" },
+    ],
+  },
+  {
+    slug: "prostrolane",
+    title: "Fettupplösande",
+    tagline: "Precisionsriktad reducering av envisa fettansamlingar.",
+    heroImage: "/images/gallery-2.png",
+    intro:
+      "Prostrolane Inner-B är den första injicerbara gelen med verksamma peptider som effektivt reducerar fett — utan kirurgi, utan lång återhämtning.",
+    description:
+      "Prostrolane Inner-B verkar på alla fettlager i både kropp och ansikte, samt även på celluliter. Produkten innehåller peptider som effektivt bryter ner fettceller i det behandlade området. Med Prostrolane kan man punktbehandla fettansamlingar som är svåra att nå med träning och hälsosam kost — exempelvis under hakan, längs käklinjen, magregionen eller låren. Behandlingen medför inget större obehag och ingen bedövning behövs. Det är viktigt att komma ihåg att fettreduceringsbehandling aldrig kan ersätta träning och sund livsstil, utan är ett komplement för envisa fettansamlingar.",
+    benefits: [
+      "Effektiv reducering av lokala fettansamlingar",
+      "Verkar på ansikte, kropp och celluliter",
+      "Ingen bedövning behövs",
+      "Minimalt invasivt — ingen kirurgi",
+      "Synliga resultat efter behandlingsserien",
+      "Punktbehandling av svårbearbetade zoner",
+    ],
+    duration: "25 minuter",
+    suitable:
+      "Passar för dig med envisa fettansamlingar som inte svarar på träning och kost. Konsultation rekommenderas för att fastställa behandlingsplan.",
+    aftercare:
+      "Området kan vara rött, svullet och ömt i 3–7 dagar. Drick extra vatten och undvik alkohol och intensiv träning de närmaste dagarna.",
+    services: [
+      { name: "Prostrolane Inner-B", duration: "25 min", price: "Från 3 000 kr" },
+    ],
   },
 ];
 

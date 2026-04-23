@@ -54,7 +54,7 @@ const Hero = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.8 }}
         >
-          Botox · Fillers · Ansiktsbehandlingar · Laserbehandling
+          Botox · Fillers · Skinbooster · PRP · Fettupplösande
         </motion.p>
 
         <motion.a
@@ -223,7 +223,7 @@ const About = () => (
         </p>
         <div className="w-10 h-[1px] bg-[#C9A84C] mb-6" />
         <p className="font-sans text-sm tracking-wide text-[#555555] leading-relaxed max-w-sm">
-          Varje behandling är skräddarsydd — aldrig generisk. Vi lyssnar, analyserar och skapar resultat som känns naturliga och varaktiga.
+          DelSol Skönhetsvård erbjuder professionella injektionsbehandlingar med fokus på naturliga resultat och högsta kvalitet. Vi utför botox, fillers, skinbooster, PRP och flera skräddarsydda behandlingar — av leg. sjuksköterska Maylin Del Sol Tapanes, IVO-registrerad.
         </p>
         <motion.a
           href="#boka"
@@ -314,52 +314,104 @@ const Gallery = () => (
 
 /* ─── Contact ────────────────────────────────────────────────────────────────── */
 
+const HOURS = [
+  { day: "Måndag", time: "11:00 – 20:00" },
+  { day: "Tisdag", time: "10:00 – 20:00" },
+  { day: "Onsdag", time: "10:00 – 20:00" },
+  { day: "Torsdag", time: "10:00 – 20:00" },
+  { day: "Fredag", time: "10:00 – 15:30" },
+  { day: "Lördag", time: "10:00 – 15:00" },
+  { day: "Söndag", time: "Stängt" },
+];
+
 const Contact = () => (
   <section
     id="boka"
-    className="py-20 md:py-48 px-5 md:px-12 bg-[#F5F0E8] flex flex-col items-center justify-center text-center border-t border-[#D4B896]/50"
+    className="py-20 md:py-48 px-5 md:px-12 bg-[#F5F0E8] border-t border-[#D4B896]/50"
     data-testid="section-contact"
   >
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 1 }}
-      className="flex flex-col items-center gap-8 md:gap-12 w-full max-w-lg"
-    >
-      <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em]">KONTAKT & BOKNING</div>
-      <h2
-        className="font-serif italic text-[#0A0A0A] leading-none"
-        style={{ fontSize: "clamp(36px, 6vw, 80px)" }}
+    <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-start">
+      {/* Left — heading + contact details */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1 }}
+        className="flex flex-col gap-8"
       >
-        Boka din tid
-      </h2>
-      <p className="font-sans text-sm text-[#777777] tracking-wide leading-relaxed max-w-xs">
-        Vi välkomnar dig till en personlig konsultation. Kontakta oss för att boka din tid.
-      </p>
-
-      <div className="flex flex-col gap-3 font-sans text-xs md:text-sm tracking-[0.15em] text-[#555555] uppercase">
-        <p data-testid="contact-address">Stortorget 8, 271 42 Ystad</p>
-        <p data-testid="contact-phone">
-          <a href="tel:+46411123456" className="hover:text-[#C9A84C] transition-colors duration-300">
-            +46 411 123 456
-          </a>
+        <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em]">KONTAKT & BOKNING</div>
+        <h2
+          className="font-serif italic text-[#0A0A0A] leading-none"
+          style={{ fontSize: "clamp(36px, 6vw, 80px)" }}
+        >
+          Boka din tid
+        </h2>
+        <p className="font-sans text-sm text-[#777777] tracking-wide leading-relaxed max-w-xs">
+          Vi välkomnar dig till en personlig konsultation. Boka enkelt via telefon.
         </p>
-        <p data-testid="contact-email">
-          <a href="mailto:info@delsolskonhetsvard.se" className="hover:text-[#C9A84C] transition-colors duration-300">
-            info@delsolskonhetsvard.se
-          </a>
-        </p>
-      </div>
 
-      <a
-        href="tel:+46411123456"
-        className="mt-4 bg-[#C9A84C] text-[#0A0A0A] px-12 py-5 text-[11px] uppercase tracking-[0.3em] hover:bg-[#B8973B] transition-all duration-400 inline-block font-medium"
-        data-testid="contact-boka-btn"
+        <div className="flex flex-col gap-4 font-sans text-xs md:text-sm tracking-[0.15em] text-[#555555]">
+          <div className="flex items-start gap-3" data-testid="contact-address">
+            <span className="text-[#C9A84C] shrink-0 mt-0.5">—</span>
+            <span>Pilgränd 4, 271 42 Ystad</span>
+          </div>
+          <div className="flex items-start gap-3" data-testid="contact-phone">
+            <span className="text-[#C9A84C] shrink-0 mt-0.5">—</span>
+            <a href="tel:+46704856800" className="hover:text-[#C9A84C] transition-colors duration-300">
+              070-485 68 00
+            </a>
+          </div>
+        </div>
+
+        <a
+          href="tel:+46704856800"
+          className="self-start mt-2 bg-[#C9A84C] text-[#0A0A0A] px-12 py-5 text-[11px] uppercase tracking-[0.3em] hover:bg-[#B8973B] transition-all duration-400 inline-block font-medium"
+          data-testid="contact-boka-btn"
+        >
+          BOKA TID
+        </a>
+
+        <p className="font-sans text-xs text-[#AAAAAA] tracking-wide mt-2">
+          Kostnadsfri konsultation ingår. Välj tjänst och tid som passar dig.
+        </p>
+      </motion.div>
+
+      {/* Right — opening hours */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, delay: 0.15 }}
+        className="flex flex-col gap-6"
       >
-        BOKA TID
-      </a>
-    </motion.div>
+        <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em]">ÖPPETTIDER</div>
+        <div className="w-8 h-[1px] bg-[#C9A84C]/50 mb-2" />
+        <div className="flex flex-col" data-testid="opening-hours">
+          {HOURS.map(({ day, time }, i) => (
+            <div
+              key={day}
+              className={`flex justify-between items-center py-3.5 border-b font-sans text-sm tracking-wide ${
+                i === HOURS.length - 1
+                  ? "border-transparent"
+                  : "border-[#D4B896]/40"
+              } ${time === "Stängt" ? "text-[#AAAAAA]" : "text-[#444444]"}`}
+            >
+              <span className="uppercase text-[11px] tracking-[0.2em]">{day}</span>
+              <span>{time}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 pt-6 border-t border-[#D4B896]/40">
+          <p className="font-sans text-xs text-[#888888] tracking-wide leading-relaxed">
+            Leg. sjuksköterska Maylin Del Sol Tapanes · IVO-registrerad
+          </p>
+          <p className="font-sans text-xs text-[#AAAAAA] tracking-wide mt-1">
+            4,9 av 5 — 310 recensioner
+          </p>
+        </div>
+      </motion.div>
+    </div>
   </section>
 );
 
@@ -371,10 +423,10 @@ const Footer = () => (
       <div className="font-serif text-2xl md:text-3xl tracking-tighter">DELSOL</div>
       <div className="w-full md:w-px h-[1px] md:h-8 bg-[#C9A84C]/30" />
       <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-[10px] uppercase tracking-[0.2em] text-[#666666]">
-        <span>Stortorget 8, Ystad</span>
+        <span>Pilgränd 4, Ystad</span>
         <span className="hidden md:block">·</span>
-        <a href="tel:+46411123456" className="hover:text-[#C9A84C] transition-colors duration-300">
-          +46 411 123 456
+        <a href="tel:+46704856800" className="hover:text-[#C9A84C] transition-colors duration-300">
+          070-485 68 00
         </a>
       </div>
       <div className="text-[10px] uppercase tracking-[0.15em] text-[#444444]">

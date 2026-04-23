@@ -164,6 +164,45 @@ export default function TreatmentPage() {
         </div>
       </section>
 
+      {/* Services & Pricing */}
+      {treatment.services && treatment.services.length > 0 && (
+        <section className="py-16 md:py-32 px-5 md:px-16 bg-[#F5F0E8]" data-testid="treatment-services">
+          <div className="max-w-[900px] mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9 }}
+            >
+              <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-10">PRISER</div>
+              <div className="flex flex-col">
+                {treatment.services.map((s, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: i * 0.06 }}
+                    className={`flex items-center justify-between py-5 ${
+                      i < treatment.services!.length - 1 ? "border-b border-[#D4B896]/50" : ""
+                    }`}
+                    data-testid={`service-row-${i}`}
+                  >
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-serif text-base md:text-lg text-[#0A0A0A]">{s.name}</span>
+                      <span className="font-sans text-[11px] text-[#AAAAAA] tracking-[0.15em] uppercase">{s.duration}</span>
+                    </div>
+                    <span className="font-sans text-sm md:text-base text-[#C9A84C] tracking-wide shrink-0 ml-6">
+                      {s.price}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      )}
+
       {/* CTA */}
       <section className="py-20 md:py-40 px-5 bg-[#0A0A0A] text-center" data-testid="treatment-cta">
         <motion.div
@@ -198,6 +237,11 @@ export default function TreatmentPage() {
         <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <a href="/" className="font-serif text-2xl md:text-3xl tracking-tighter text-[#F5F0E8]">DELSOL</a>
           <div className="w-full md:w-px h-[1px] md:h-8 bg-[#C9A84C]/30" />
+          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-[10px] uppercase tracking-[0.2em] text-[#666666]">
+            <span>Pilgränd 4, Ystad</span>
+            <span className="hidden md:block">·</span>
+            <a href="tel:+46704856800" className="hover:text-[#C9A84C] transition-colors duration-300">070-485 68 00</a>
+          </div>
           <div className="text-[10px] uppercase tracking-[0.15em] text-[#444444]">
             © {new Date().getFullYear()} DelSol Skönhetsvård
           </div>
