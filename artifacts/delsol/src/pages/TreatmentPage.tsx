@@ -1,0 +1,208 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { useParams, useLocation } from "wouter";
+import { getTreatmentBySlug } from "@/data/treatments";
+import Navigation from "@/components/Navigation";
+
+export default function TreatmentPage() {
+  const params = useParams<{ slug: string }>();
+  const [, setLocation] = useLocation();
+  const treatment = getTreatmentBySlug(params.slug);
+
+  if (!treatment) {
+    return (
+      <div className="min-h-screen bg-[#F5F0E8] flex items-center justify-center">
+        <div className="text-center">
+          <p className="font-sans text-xs uppercase tracking-[0.3em] text-[#C9A84C] mb-4">404</p>
+          <h1 className="font-serif italic text-5xl text-[#0A0A0A] mb-8">Behandling hittades inte</h1>
+          <a href="/" className="border border-[#0A0A0A] text-[#0A0A0A] px-8 py-4 text-[10px] uppercase tracking-[0.3em] hover:bg-[#0A0A0A] hover:text-[#F5F0E8] transition-all duration-400 inline-block">
+            TILLBAKA TILL START
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-[#F5F0E8] min-h-screen text-[#0A0A0A] selection:bg-[#C9A84C] selection:text-[#0A0A0A]">
+      <Navigation dark />
+
+      {/* Hero */}
+      <section className="relative h-[70vh] md:h-[90vh] w-full overflow-hidden bg-[#0A0A0A]" data-testid="treatment-hero">
+        <motion.div
+          initial={{ scale: 1.05 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute inset-0"
+        >
+          <img
+            src={treatment.heroImage}
+            alt={treatment.title}
+            className="w-full h-full object-cover opacity-50"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/30 via-transparent to-[#0A0A0A]/80" />
+        </motion.div>
+
+        <div className="relative z-10 h-full flex flex-col justify-end pb-16 md:pb-24 px-5 md:px-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="text-[#C9A84C] text-[10px] uppercase tracking-[0.35em] mb-4 flex items-center gap-4"
+          >
+            <a href="/" className="hover:opacity-60 transition-opacity duration-300">START</a>
+            <span className="text-[#C9A84C]/50">·</span>
+            <a href="/#behandlingar" className="hover:opacity-60 transition-opacity duration-300">BEHANDLINGAR</a>
+            <span className="text-[#C9A84C]/50">·</span>
+            <span>{treatment.title.toUpperCase()}</span>
+          </motion.div>
+
+          <motion.h1
+            className="text-[#F5F0E8] font-serif italic leading-none max-w-[900px]"
+            style={{ fontSize: "clamp(44px, 8vw, 110px)" }}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            data-testid="treatment-title"
+          >
+            {treatment.title}
+          </motion.h1>
+
+          <motion.p
+            className="text-[#D4B896] font-sans font-light text-xs md:text-sm uppercase tracking-[0.25em] mt-5 max-w-md"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.6 }}
+          >
+            {treatment.tagline}
+          </motion.p>
+        </div>
+      </section>
+
+      {/* Intro */}
+      <section className="py-16 md:py-32 px-5 md:px-16 bg-[#F5F0E8]">
+        <div className="max-w-[900px] mx-auto">
+          <motion.p
+            className="font-serif italic leading-tight text-[#0A0A0A]"
+            style={{ fontSize: "clamp(22px, 3.5vw, 42px)" }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.1 }}
+            data-testid="treatment-intro"
+          >
+            {treatment.intro}
+          </motion.p>
+        </div>
+      </section>
+
+      {/* Description + Benefits */}
+      <section className="py-0 md:py-8 pb-16 md:pb-32 px-5 md:px-16 bg-[#F5F0E8]">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
+          {/* Description */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1 }}
+          >
+            <div className="w-10 h-[1px] bg-[#C9A84C] mb-8" />
+            <p className="font-sans text-sm md:text-base text-[#444444] leading-relaxed tracking-wide">
+              {treatment.description}
+            </p>
+          </motion.div>
+
+          {/* Benefits */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.1 }}
+          >
+            <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-8">FÖRDELAR</div>
+            <ul className="flex flex-col gap-4">
+              {treatment.benefits.map((b, i) => (
+                <motion.li
+                  key={i}
+                  initial={{ opacity: 0, x: 10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: i * 0.07 }}
+                  className="flex items-start gap-4 border-b border-[#D4B896]/40 pb-4"
+                  data-testid={`benefit-${i}`}
+                >
+                  <span className="text-[#C9A84C] mt-1 shrink-0">—</span>
+                  <span className="font-sans text-sm text-[#333333] tracking-wide leading-relaxed">{b}</span>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Practical Info */}
+      <section className="py-16 md:py-24 px-5 md:px-16 bg-[#E8DDD0]">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
+          {[
+            { label: "BEHANDLINGSTID", value: treatment.duration },
+            { label: "PASSAR FÖR", value: treatment.suitable },
+            { label: "EFTERVÅRD", value: treatment.aftercare },
+          ].map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: i * 0.1 }}
+              data-testid={`info-block-${i}`}
+            >
+              <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-4">{item.label}</div>
+              <div className="w-8 h-[1px] bg-[#C9A84C]/50 mb-5" />
+              <p className="font-sans text-sm text-[#555555] leading-relaxed tracking-wide">{item.value}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 md:py-40 px-5 bg-[#0A0A0A] text-center" data-testid="treatment-cta">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1 }}
+          className="flex flex-col items-center gap-8"
+        >
+          <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em]">NÄSTA STEG</div>
+          <p
+            className="font-serif italic text-[#F5F0E8] leading-tight max-w-[700px]"
+            style={{ fontSize: "clamp(28px, 4vw, 56px)" }}
+          >
+            Redo att boka din {treatment.title.toLowerCase()}?
+          </p>
+          <p className="font-sans text-sm text-[#888888] tracking-wide max-w-sm text-center">
+            Kontakta oss för en kostnadsfri konsultation. Vi hjälper dig att hitta rätt behandling för just din hud.
+          </p>
+          <a
+            href="/#boka"
+            className="mt-4 bg-[#C9A84C] text-[#0A0A0A] px-12 py-5 text-[11px] uppercase tracking-[0.3em] hover:bg-[#B8973B] transition-all duration-400 inline-block font-medium"
+            data-testid="treatment-book-btn"
+          >
+            BOKA TID
+          </a>
+        </motion.div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-10 px-5 md:px-12 bg-[#0A0A0A] border-t border-[#1A1A1A]">
+        <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+          <a href="/" className="font-serif text-2xl md:text-3xl tracking-tighter text-[#F5F0E8]">DELSOL</a>
+          <div className="w-full md:w-px h-[1px] md:h-8 bg-[#C9A84C]/30" />
+          <div className="text-[10px] uppercase tracking-[0.15em] text-[#444444]">
+            © {new Date().getFullYear()} DelSol Skönhetsvård
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
