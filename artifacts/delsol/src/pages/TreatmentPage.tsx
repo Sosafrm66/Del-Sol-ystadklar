@@ -27,7 +27,7 @@ export default function TreatmentPage() {
     <div className="bg-[#F5F0E8] min-h-screen text-[#0A0A0A] selection:bg-[#C9A84C] selection:text-[#0A0A0A] pb-16 md:pb-0">
       <Navigation dark />
 
-      {/* Hero — layout och höjd oförändrad; enda tillägget är "SE PRISER"-länken */}
+      {/* Hero */}
       <section className="relative h-[70vh] md:h-[90vh] w-full overflow-hidden bg-[#0A0A0A]" data-testid="treatment-hero">
         <motion.div
           initial={{ scale: 1.05 }}
@@ -43,7 +43,6 @@ export default function TreatmentPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/30 via-transparent to-[#0A0A0A]/80" />
         </motion.div>
 
-        {/* pb-16 md:pb-24 — original oförändrad */}
         <div className="relative z-10 h-full flex flex-col justify-end pb-16 md:pb-24 px-5 md:px-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -69,7 +68,6 @@ export default function TreatmentPage() {
             {treatment.title}
           </motion.h1>
 
-          {/* mt-5 — original oförändrad */}
           <motion.p
             className="text-[#D4B896] font-sans font-light text-xs md:text-sm uppercase tracking-[0.25em] mt-5 max-w-md"
             initial={{ opacity: 0 }}
@@ -79,7 +77,6 @@ export default function TreatmentPage() {
             {treatment.tagline}
           </motion.p>
 
-          {/* SE PRISER ↓ — nytt tillägg */}
           <motion.a
             href="#priser"
             initial={{ opacity: 0 }}
@@ -97,7 +94,7 @@ export default function TreatmentPage() {
         </div>
       </section>
 
-      {/* Intro — py-16 md:py-32 → py-8 md:py-24 */}
+      {/* Intro */}
       <section className="py-8 md:py-24 px-5 md:px-16 bg-[#F5F0E8]">
         <div className="max-w-[900px] mx-auto">
           <motion.p
@@ -114,7 +111,7 @@ export default function TreatmentPage() {
         </div>
       </section>
 
-      {/* Services & Pricing — flyttad direkt efter intro; py-16 md:py-32 → py-8 md:py-24 */}
+      {/* Services & Pricing */}
       {treatment.services && treatment.services.length > 0 && (
         <section id="priser" className="py-8 md:py-24 px-5 md:px-16 bg-[#F5F0E8]" data-testid="treatment-services">
           <div className="max-w-[900px] mx-auto">
@@ -164,7 +161,7 @@ export default function TreatmentPage() {
         </section>
       )}
 
-      {/* Description + Benefits — pb-16 md:pb-32 → pb-8 md:pb-24 */}
+      {/* Description + Benefits */}
       <section className="py-0 md:py-8 pb-8 md:pb-24 px-5 md:px-16 bg-[#F5F0E8]">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
           <motion.div
@@ -206,7 +203,7 @@ export default function TreatmentPage() {
         </div>
       </section>
 
-      {/* Practical Info — py-16 md:py-24 → py-10 md:py-20 */}
+      {/* Practical Info */}
       <section className="py-10 md:py-20 px-5 md:px-16 bg-[#E8DDD0]">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
           {[
