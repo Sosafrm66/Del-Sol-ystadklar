@@ -164,6 +164,129 @@ export default function TreatmentPage() {
         </div>
       </section>
 
+      {/* Before / After gallery — Botox & Fillers only */}
+      {treatment.slug === "botox-fillers" && (
+        <section className="py-16 md:py-32 px-5 md:px-16 bg-[#0A0A0A]" data-testid="before-after-section">
+          <div className="max-w-[1200px] mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9 }}
+              className="mb-12"
+            >
+              <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-3">VERKLIGA RESULTAT</div>
+              <p className="font-serif italic text-[#F5F0E8] text-lg md:text-2xl max-w-md">
+                Från kliniken — före och efter behandling.
+              </p>
+            </motion.div>
+
+            {/* Side-by-side pair: individual before / after */}
+            <div className="grid grid-cols-2 gap-3 md:gap-6 mb-3 md:mb-6">
+              {[
+                { src: "/images/before-fillers.jpeg", label: "FÖRE", delay: 0 },
+                { src: "/images/after-fillers.jpeg", label: "EFTER", delay: 0.1 },
+              ].map(({ src, label, delay }) => (
+                <motion.div
+                  key={label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1, delay }}
+                  className="relative overflow-hidden"
+                  data-testid={`ba-image-${label.toLowerCase()}`}
+                >
+                  <img
+                    src={src}
+                    alt={`Läppfillers ${label.toLowerCase()}`}
+                    className="w-full h-[44vw] md:h-[420px] object-cover object-center"
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-t from-[#0A0A0A]/80 to-transparent">
+                    <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-[#C9A84C]">{label}</span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Composite before/after cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
+              {[
+                { src: "/images/result-lips-composite.jpeg", caption: "Läppfillers — volym och kontur", delay: 0 },
+                { src: "/images/result-chin-composite.jpeg", caption: "Käklinje & haka — definition och lyft", delay: 0.1 },
+              ].map(({ src, caption, delay }) => (
+                <motion.div
+                  key={caption}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1, delay }}
+                  className="relative overflow-hidden"
+                  data-testid="ba-composite"
+                >
+                  <img
+                    src={src}
+                    alt={caption}
+                    className="w-full object-cover object-center"
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-t from-[#0A0A0A]/80 to-transparent">
+                    <span className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#D4B896]">{caption}</span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Product showcase — Skinbooster only */}
+      {treatment.slug === "skinbooster" && (
+        <section className="py-16 md:py-32 px-5 md:px-16 bg-[#0A0A0A]" data-testid="products-section">
+          <div className="max-w-[1200px] mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9 }}
+              className="mb-12"
+            >
+              <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-3">PRODUKTERNA VI ANVÄNDER</div>
+              <p className="font-serif italic text-[#F5F0E8] text-lg md:text-2xl max-w-lg">
+                Kliniskt testade preparat i framkant av hudvårdsvetenskap.
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
+              {[
+                { src: "/images/product-profhilo.jpeg", name: "Profhilo & Profhilo Structura", desc: "Hyaluronsyra-baserad anti-age treatment för fasthet och elasticitet." },
+                { src: "/images/product-ameela.jpeg", name: "Ameela Exosomes", desc: "Nästa generation hudföryngring med exosom-teknologi för djup regenerering." },
+              ].map(({ src, name, desc }, i) => (
+                <motion.div
+                  key={name}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1, delay: i * 0.1 }}
+                  className="flex flex-col gap-5"
+                  data-testid={`product-card-${i}`}
+                >
+                  <div className="overflow-hidden bg-[#111111]">
+                    <img
+                      src={src}
+                      alt={name}
+                      className="w-full h-[260px] md:h-[340px] object-cover object-center hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                  <div>
+                    <div className="font-serif italic text-[#F5F0E8] text-lg md:text-xl mb-1">{name}</div>
+                    <p className="font-sans text-xs text-[#888888] tracking-wide leading-relaxed">{desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Services & Pricing */}
       {treatment.services && treatment.services.length > 0 && (
         <section className="py-16 md:py-32 px-5 md:px-16 bg-[#F5F0E8]" data-testid="treatment-services">
