@@ -466,10 +466,17 @@ function HomePage() {
 
 /* ─── App with routing ────────────────────────────────────────────────────────── */
 
+function RedirectFillersPage() {
+  const [, setLocation] = useLocation();
+  useEffect(() => { setLocation("/behandlingar/fillers"); }, []);
+  return null;
+}
+
 export default function App() {
   return (
     <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
       <Switch>
+        <Route path="/behandlingar/botox-fillers" component={RedirectFillersPage} />
         <Route path="/behandlingar/:slug" component={TreatmentPage} />
         <Route path="/" component={HomePage} />
         <Route>

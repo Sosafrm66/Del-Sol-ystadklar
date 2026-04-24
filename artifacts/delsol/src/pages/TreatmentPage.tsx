@@ -165,7 +165,7 @@ export default function TreatmentPage() {
       </section>
 
       {/* Before / After gallery — Botox & Fillers only */}
-      {treatment.slug === "botox-fillers" && (
+      {treatment.slug === "fillers" && (
         <section className="py-16 md:py-32 px-5 md:px-16 bg-[#F5F0E8]" data-testid="before-after-section">
           <div className="max-w-[1200px] mx-auto">
             <motion.div
@@ -322,11 +322,7 @@ export default function TreatmentPage() {
                         {s.price}
                       </span>
                       <a
-                        href={
-                          s.bokadirektId
-                            ? `https://www.bokadirekt.se/places/delsol-skonhetsvard-43012?sids=${s.bokadirektId}`
-                            : treatment.bokadirektUrl
-                        }
+                        href={s.bokadirektUrl ?? treatment.bokadirektUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="border border-[#C9A84C] text-[#C9A84C] px-3 py-1.5 text-[9px] uppercase tracking-[0.2em] hover:bg-[#C9A84C] hover:text-[#0A0A0A] transition-all duration-300 whitespace-nowrap"

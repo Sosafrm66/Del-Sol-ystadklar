@@ -1,4 +1,12 @@
 export const BOKADIREKT_BASE = "https://www.bokadirekt.se/places/delsol-skonhetsvard-43012";
+const BOKA_BASE = "https://www.bokadirekt.se/boka-tjanst/delsol-skonhetsvard-43012";
+
+export interface Service {
+  name: string;
+  duration: string;
+  price: string;
+  bokadirektUrl?: string;
+}
 
 export interface Treatment {
   slug: string;
@@ -12,43 +20,149 @@ export interface Treatment {
   suitable: string;
   aftercare: string;
   bokadirektUrl: string;
-  services?: { name: string; duration: string; price: string; bokadirektId?: number }[];
+  services?: Service[];
 }
 
 export const treatments: Treatment[] = [
   {
-    slug: "botox-fillers",
-    title: "Botox & Fillers",
-    tagline: "Subtila justeringar för naturlig, tidlös perfektion.",
+    slug: "botox",
+    title: "Botox",
+    tagline: "Precisionsbehandling för ett ungt, naturligt uttryck.",
     heroImage: "/images/about.png",
     intro:
-      "Vårt mål är aldrig att förändra vem du är — utan att lyfta fram den bästa versionen av dig. Botox och fillers är kraftfulla verktyg när de används med precision och respekt för dina naturliga drag.",
+      "Botox är ett av de mest beprövade estetiska ingreppen i världen. Rätt doserat och placerat ger det ett fräscht, avslappnat och fullständigt naturligt resultat — utan att ta bort ditt uttryck.",
     description:
-      "Botox är ett medicinskt godkänt preparat som tillfälligt relaxar muskler för att mjuka upp rynkor och linjer. Fillers används för att återge volym, forma konturer och skapa balans i ansiktet. Vi erbjuder allt från enstaka behandlingsområden till kompletta lyxpaket — varje injektion placerad med syfte och finesse för ett naturligt, harmoniskt resultat. Vi använder Revolax, Stylage och Restylane, och erbjuder även borttagning av fillers med Hyalase.",
+      "Vi använder botulintoxin för att tillfälligt relaxa de muskler som skapar dynamiska rynkor — pannlinjer, ögonkrokslinjer och rynkor mellan ögonbrynen. Vi erbjuder allt från enstaka behandlingsområden till fullface, samt medicinska indikationer som hyperhidros (kraftig svettning) och bruxism (tandgnissling). Varje behandling planeras individuellt med fokus på naturliga, symmetriska resultat.",
     benefits: [
-      "Mjukning av dynamiska rynkor och linjer",
-      "Återställd volym i kinder, läppar och haka",
-      "Förbättrad ansiktssymmetri och konturering",
-      "Tear trough — reducering av mörka ringar under ögonen",
-      "Kompletta lyxpaket med botox och fillers",
-      "Borttagning av oönskade fillers med Hyalase",
+      "Mjukning av pannlinjer, kråksparkar och glabellalinjer",
+      "Fullface-behandling för harmoniskt resultat",
+      "Hyperhidros — effektiv behandling av kraftig svettning",
+      "Bruxism — lindring av tandgnissling och käkspänning",
+      "Snabb behandling, minimalt obehag",
+      "Resultat håller typiskt 3–5 månader",
     ],
-    duration: "30–60 minuter",
+    duration: "15–30 minuter",
     suitable:
-      "Rekommenderas för vuxna som önskar förebygga eller minska synliga åldringstecken. Konsultation krävs alltid innan behandling.",
+      "Rekommenderas för vuxna som vill förebygga eller behandla dynamiska rynkor, eller lider av hyperhidros eller bruxism. Konsultation krävs alltid.",
     aftercare:
       "Undvik träning, alkohol och direkt värme under 24 timmar. Ligg inte ner de första 4 timmarna. Massera inte det behandlade området.",
     bokadirektUrl: `${BOKADIREKT_BASE}?sids=199229`,
     services: [
-      { name: "Fillers 0,5ml", duration: "30 min", price: "2 000 kr", bokadirektId: 2401445 },
-      { name: "Fillers (Revolax 1,1ml / Stylage M)", duration: "30 min", price: "2 500 kr", bokadirektId: 1692280 },
-      { name: "Fillers Restylane", duration: "30 min", price: "2 800 kr", bokadirektId: 1766697 },
-      { name: "Tear trough", duration: "30 min", price: "3 000 kr", bokadirektId: 1922190 },
-      { name: "Fillers paket 5ml (kindben, haka, läppar, käkben)", duration: "60 min", price: "10 000 kr", bokadirektId: 1753088 },
-      { name: "Mini lyx paket (3 område botox + 1ml fillers)", duration: "35 min", price: "5 500 kr", bokadirektId: 1707573 },
-      { name: "Medium lyx paket (3 område botox + 2ml fillers)", duration: "35 min", price: "7 500 kr", bokadirektId: 1707574 },
-      { name: "Lyx paket (fullface botox + 2ml fillers)", duration: "40 min", price: "8 000 kr", bokadirektId: 1707575 },
-      { name: "Borttagning av fillers med Hyalase", duration: "30 min", price: "1 800 kr", bokadirektId: 1892189 },
+      {
+        name: "Botox 1 område",
+        duration: "15 min",
+        price: "1 900 kr",
+      },
+      {
+        name: "Botox 2 område",
+        duration: "20 min",
+        price: "2 800 kr",
+      },
+      {
+        name: "Botox 3 område",
+        duration: "20 min",
+        price: "3 500 kr",
+      },
+      {
+        name: "Botox Full face",
+        duration: "30 min",
+        price: "4 000 kr",
+      },
+      {
+        name: "Hyperhidros (armhålan, händer, fötter)",
+        duration: "30 min",
+        price: "4 500 kr",
+      },
+      {
+        name: "Hyperhidros kombination 2 område",
+        duration: "40 min",
+        price: "6 500 kr",
+      },
+      {
+        name: "Tandgnissel (bruxism) botox",
+        duration: "30 min",
+        price: "4 500 kr",
+      },
+    ],
+  },
+  {
+    slug: "fillers",
+    title: "Fillers",
+    tagline: "Volym, kontur och balans — med kirurgisk precision.",
+    heroImage: "/images/about.png",
+    intro:
+      "Fillers är ett av de mest mångsidiga verktygen inom estetisk medicin. Med hyaluronsyra återges volym, konturer formas och hudens naturliga balans återställs — med resultat som varar i månader.",
+    description:
+      "Vi använder marknadsledande produkter som Revolax, Stylage och Restylane för att tillföra volym i läppar, kinder, haka och käklinje, reducera mörka ringar under ögonen (tear trough) och forma ansiktets konturer. Oönskade fillers kan tas bort med Hyalase. Vi erbjuder allt från enstaka ml till kompletta lyxpaket med kombinerade botox- och fillerbehandlingar.",
+    benefits: [
+      "Volym i läppar, kinder och haka",
+      "Konturering av käklinje och kindben",
+      "Tear trough — reducering av mörka ringar",
+      "Borttagning av fillers med Hyalase",
+      "Lyxpaket med botox och fillers kombinerat",
+      "Resultat direkt — håller typiskt 8–18 månader",
+    ],
+    duration: "30–60 minuter",
+    suitable:
+      "Rekommenderas för vuxna som vill återge volym eller forma konturer. Konsultation krävs alltid innan behandling.",
+    aftercare:
+      "Undvik träning, alkohol och direkt värme under 24 timmar. Ligg inte ner de första 4 timmarna. Massera inte det behandlade området.",
+    bokadirektUrl: `${BOKADIREKT_BASE}?sids=199229`,
+    services: [
+      {
+        name: "Fillers 0,5ml",
+        duration: "30 min",
+        price: "2 000 kr",
+        bokadirektUrl: `${BOKA_BASE}/fillers-0-5ml-2401445`,
+      },
+      {
+        name: "Fillers (Revolax 1,1ml / Stylage M)",
+        duration: "30 min",
+        price: "2 500 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199229`,
+      },
+      {
+        name: "Fillers Restylane",
+        duration: "30 min",
+        price: "2 800 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199229`,
+      },
+      {
+        name: "Tear trough",
+        duration: "30 min",
+        price: "3 000 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199229`,
+      },
+      {
+        name: "Fillers paket 5ml (kindben, haka, läppar, käkben)",
+        duration: "60 min",
+        price: "10 000 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199229`,
+      },
+      {
+        name: "Mini lyx paket (3 område botox + 1ml fillers)",
+        duration: "35 min",
+        price: "5 500 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199229`,
+      },
+      {
+        name: "Medium lyx paket (3 område botox + 2ml fillers)",
+        duration: "35 min",
+        price: "7 500 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199229`,
+      },
+      {
+        name: "Lyx paket (fullface botox + 2ml fillers)",
+        duration: "40 min",
+        price: "8 000 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199229`,
+      },
+      {
+        name: "Borttagning av fillers med Hyalase",
+        duration: "30 min",
+        price: "1 800 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199229`,
+      },
     ],
   },
   {
@@ -75,12 +189,42 @@ export const treatments: Treatment[] = [
       "Huden kan vara lätt röd och ha märken efter injektionspunkterna i 24–48 timmar. Undvik makeup och intensiv fysisk aktivitet samma dag.",
     bokadirektUrl: `${BOKADIREKT_BASE}?sids=199232`,
     services: [
-      { name: "Ejal 40", duration: "30 min", price: "2 000 kr" },
-      { name: "Sunekos 200", duration: "30 min", price: "2 500 kr" },
-      { name: "Sunekos 200 × 2 behandlingar", duration: "30 min", price: "4 500 kr" },
-      { name: "Sunekos 200 × 3 behandlingar", duration: "30 min", price: "6 500 kr" },
-      { name: "Profhilo 2ml", duration: "45 min", price: "3 000 kr" },
-      { name: "Profhilo 2ml × 2 behandlingar", duration: "45 min", price: "5 500 kr" },
+      {
+        name: "Ejal 40",
+        duration: "30 min",
+        price: "2 000 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199232`,
+      },
+      {
+        name: "Sunekos 200",
+        duration: "30 min",
+        price: "2 500 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199232`,
+      },
+      {
+        name: "Sunekos 200 × 2 behandlingar",
+        duration: "30 min",
+        price: "4 500 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199232`,
+      },
+      {
+        name: "Sunekos 200 × 3 behandlingar",
+        duration: "30 min",
+        price: "6 500 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199232`,
+      },
+      {
+        name: "Profhilo 2ml",
+        duration: "45 min",
+        price: "3 000 kr",
+        bokadirektUrl: `${BOKA_BASE}/profhilo-2ml-1756084`,
+      },
+      {
+        name: "Profhilo 2ml × 2 behandlingar",
+        duration: "45 min",
+        price: "5 500 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}?sids=199232`,
+      },
     ],
   },
   {
@@ -107,7 +251,12 @@ export const treatments: Treatment[] = [
       "Undvik att tvätta håret och undvik intensiv sol de första 24 timmarna. Håll behandlingsområdet rent och torrt.",
     bokadirektUrl: `${BOKADIREKT_BASE}?sids=342748`,
     services: [
-      { name: "PRP (vampyrbehandling) hår", duration: "60 min", price: "2 500 kr", bokadirektId: 1751756 },
+      {
+        name: "PRP (vampyrbehandling) hår",
+        duration: "60 min",
+        price: "2 500 kr",
+        bokadirektUrl: `${BOKA_BASE}/prp-vampyrbehandling-har-1751756`,
+      },
     ],
   },
   {
@@ -134,7 +283,12 @@ export const treatments: Treatment[] = [
       "Området kan vara rött, svullet och ömt i 3–7 dagar. Drick extra vatten och undvik alkohol och intensiv träning de närmaste dagarna.",
     bokadirektUrl: `${BOKADIREKT_BASE}?sids=379653`,
     services: [
-      { name: "Prostrolane Inner-B", duration: "25 min", price: "Från 3 000 kr", bokadirektId: 3139925 },
+      {
+        name: "Prostrolane Inner-B",
+        duration: "25 min",
+        price: "Från 3 000 kr",
+        bokadirektUrl: `${BOKA_BASE}/prostrolane-inner-b-3139925`,
+      },
     ],
   },
 ];
