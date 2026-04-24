@@ -1,3 +1,5 @@
+export const BOKADIREKT_BASE = "https://www.bokadirekt.se/places/delsol-skonhetsvard-43012";
+
 export interface Treatment {
   slug: string;
   title: string;
@@ -9,7 +11,8 @@ export interface Treatment {
   duration: string;
   suitable: string;
   aftercare: string;
-  services?: { name: string; duration: string; price: string }[];
+  bokadirektUrl: string;
+  services?: { name: string; duration: string; price: string; bokadirektId?: number }[];
 }
 
 export const treatments: Treatment[] = [
@@ -35,16 +38,17 @@ export const treatments: Treatment[] = [
       "Rekommenderas för vuxna som önskar förebygga eller minska synliga åldringstecken. Konsultation krävs alltid innan behandling.",
     aftercare:
       "Undvik träning, alkohol och direkt värme under 24 timmar. Ligg inte ner de första 4 timmarna. Massera inte det behandlade området.",
+    bokadirektUrl: `${BOKADIREKT_BASE}?sids=199229`,
     services: [
-      { name: "Fillers 0,5ml", duration: "30 min", price: "2 000 kr" },
-      { name: "Fillers (Revolax 1,1ml / Stylage M)", duration: "30 min", price: "2 500 kr" },
-      { name: "Fillers Restylane", duration: "30 min", price: "2 800 kr" },
-      { name: "Tear trough", duration: "30 min", price: "3 000 kr" },
-      { name: "Fillers paket 5ml (kindben, haka, läppar, käkben)", duration: "60 min", price: "10 000 kr" },
-      { name: "Mini lyx paket (3 område botox + 1ml fillers)", duration: "35 min", price: "5 500 kr" },
-      { name: "Medium lyx paket (3 område botox + 2ml fillers)", duration: "35 min", price: "7 500 kr" },
-      { name: "Lyx paket (fullface botox + 2ml fillers)", duration: "40 min", price: "8 000 kr" },
-      { name: "Borttagning av fillers med Hyalase", duration: "30 min", price: "1 800 kr" },
+      { name: "Fillers 0,5ml", duration: "30 min", price: "2 000 kr", bokadirektId: 2401445 },
+      { name: "Fillers (Revolax 1,1ml / Stylage M)", duration: "30 min", price: "2 500 kr", bokadirektId: 1692280 },
+      { name: "Fillers Restylane", duration: "30 min", price: "2 800 kr", bokadirektId: 1766697 },
+      { name: "Tear trough", duration: "30 min", price: "3 000 kr", bokadirektId: 1922190 },
+      { name: "Fillers paket 5ml (kindben, haka, läppar, käkben)", duration: "60 min", price: "10 000 kr", bokadirektId: 1753088 },
+      { name: "Mini lyx paket (3 område botox + 1ml fillers)", duration: "35 min", price: "5 500 kr", bokadirektId: 1707573 },
+      { name: "Medium lyx paket (3 område botox + 2ml fillers)", duration: "35 min", price: "7 500 kr", bokadirektId: 1707574 },
+      { name: "Lyx paket (fullface botox + 2ml fillers)", duration: "40 min", price: "8 000 kr", bokadirektId: 1707575 },
+      { name: "Borttagning av fillers med Hyalase", duration: "30 min", price: "1 800 kr", bokadirektId: 1892189 },
     ],
   },
   {
@@ -69,6 +73,7 @@ export const treatments: Treatment[] = [
       "Passar de flesta vuxna som vill förbättra hudens kvalitet och lyster. Rekommenderas som kur på 2–3 behandlingar.",
     aftercare:
       "Huden kan vara lätt röd och ha märken efter injektionspunkterna i 24–48 timmar. Undvik makeup och intensiv fysisk aktivitet samma dag.",
+    bokadirektUrl: `${BOKADIREKT_BASE}?sids=199232`,
     services: [
       { name: "Ejal 40", duration: "30 min", price: "2 000 kr" },
       { name: "Sunekos 200", duration: "30 min", price: "2 500 kr" },
@@ -100,8 +105,9 @@ export const treatments: Treatment[] = [
       "Rekommenderas för dig som vill behandla håravfall eller tunnt hår. Konsultation rekommenderas för att bedöma lämplighet.",
     aftercare:
       "Undvik att tvätta håret och undvik intensiv sol de första 24 timmarna. Håll behandlingsområdet rent och torrt.",
+    bokadirektUrl: `${BOKADIREKT_BASE}?sids=342748`,
     services: [
-      { name: "PRP (vampyrbehandling) hår", duration: "60 min", price: "2 500 kr" },
+      { name: "PRP (vampyrbehandling) hår", duration: "60 min", price: "2 500 kr", bokadirektId: 1751756 },
     ],
   },
   {
@@ -126,8 +132,9 @@ export const treatments: Treatment[] = [
       "Passar för dig med envisa fettansamlingar som inte svarar på träning och kost. Konsultation rekommenderas för att fastställa behandlingsplan.",
     aftercare:
       "Området kan vara rött, svullet och ömt i 3–7 dagar. Drick extra vatten och undvik alkohol och intensiv träning de närmaste dagarna.",
+    bokadirektUrl: `${BOKADIREKT_BASE}?sids=379653`,
     services: [
-      { name: "Prostrolane Inner-B", duration: "25 min", price: "Från 3 000 kr" },
+      { name: "Prostrolane Inner-B", duration: "25 min", price: "Från 3 000 kr", bokadirektId: 3139925 },
     ],
   },
 ];

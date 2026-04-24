@@ -59,7 +59,9 @@ export default function Navigation({ dark = false }: NavigationProps) {
             </a>
           ))}
           <a
-            href="/#boka"
+            href="https://www.bokadirekt.se/places/delsol-skonhetsvard-43012"
+            target="_blank"
+            rel="noopener noreferrer"
             data-testid="nav-boka-tid"
             className="ml-4 border border-[#C9A84C] text-[#C9A84C] px-5 py-2.5 text-[10px] uppercase tracking-[0.25em] hover:bg-[#C9A84C] hover:text-[#0A0A0A] transition-all duration-400"
           >
@@ -110,7 +112,9 @@ export default function Navigation({ dark = false }: NavigationProps) {
               </motion.a>
             ))}
             <motion.a
-              href="/#boka"
+              href="https://www.bokadirekt.se/places/delsol-skonhetsvard-43012"
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.28 }}

@@ -58,7 +58,9 @@ const Hero = () => {
         </motion.p>
 
         <motion.a
-          href="#boka"
+          href="https://www.bokadirekt.se/places/delsol-skonhetsvard-43012?sids=1751760"
+          target="_blank"
+          rel="noopener noreferrer"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1 }}
@@ -182,7 +184,9 @@ const TreatmentsSection = () => {
           ))}
 
           <motion.a
-            href="#boka"
+            href="https://www.bokadirekt.se/places/delsol-skonhetsvard-43012"
+            target="_blank"
+            rel="noopener noreferrer"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -226,7 +230,9 @@ const About = () => (
           DelSol Skönhetsvård erbjuder professionella injektionsbehandlingar med fokus på naturliga resultat och högsta kvalitet. Vi utför botox, fillers, skinbooster, PRP och flera skräddarsydda behandlingar — av leg. sjuksköterska Maylin Del Sol Tapanes, IVO-registrerad.
         </p>
         <motion.a
-          href="#boka"
+          href="https://www.bokadirekt.se/places/delsol-skonhetsvard-43012?sids=1751760"
+          target="_blank"
+          rel="noopener noreferrer"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -364,7 +370,9 @@ const Contact = () => (
         </div>
 
         <a
-          href="tel:+46704856800"
+          href="https://www.bokadirekt.se/places/delsol-skonhetsvard-43012"
+          target="_blank"
+          rel="noopener noreferrer"
           className="self-start mt-2 bg-[#C9A84C] text-[#0A0A0A] px-12 py-5 text-[11px] uppercase tracking-[0.3em] hover:bg-[#B8973B] transition-all duration-400 inline-block font-medium"
           data-testid="contact-boka-btn"
         >

@@ -24,7 +24,7 @@ export default function TreatmentPage() {
   }
 
   return (
-    <div className="bg-[#F5F0E8] min-h-screen text-[#0A0A0A] selection:bg-[#C9A84C] selection:text-[#0A0A0A]">
+    <div className="bg-[#F5F0E8] min-h-screen text-[#0A0A0A] selection:bg-[#C9A84C] selection:text-[#0A0A0A] pb-16 md:pb-0">
       <Navigation dark />
 
       {/* Hero */}
@@ -214,7 +214,7 @@ export default function TreatmentPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
               {[
                 { src: "/images/result-lips-composite.jpeg", caption: "Läppfillers — volym och kontur", delay: 0 },
-                { src: "/images/result-chin-composite.jpeg", caption: "Käklinje & haka — definition och lyft", delay: 0.1 },
+                { src: "/images/result-chin-composite.jpeg", caption: "Fillers — käklinje & haka", delay: 0.1 },
               ].map(({ src, caption, delay }) => (
                 <motion.div
                   key={caption}
@@ -308,18 +308,33 @@ export default function TreatmentPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: i * 0.06 }}
-                    className={`flex items-center justify-between py-5 ${
+                    className={`flex items-center justify-between gap-4 py-5 ${
                       i < treatment.services!.length - 1 ? "border-b border-[#D4B896]/50" : ""
                     }`}
                     data-testid={`service-row-${i}`}
                   >
-                    <div className="flex flex-col gap-0.5">
-                      <span className="font-serif text-base md:text-lg text-[#0A0A0A]">{s.name}</span>
+                    <div className="flex flex-col gap-0.5 flex-1 min-w-0">
+                      <span className="font-serif text-base md:text-lg text-[#0A0A0A] leading-snug">{s.name}</span>
                       <span className="font-sans text-[11px] text-[#AAAAAA] tracking-[0.15em] uppercase">{s.duration}</span>
                     </div>
-                    <span className="font-sans text-sm md:text-base text-[#C9A84C] tracking-wide shrink-0 ml-6">
-                      {s.price}
-                    </span>
+                    <div className="flex items-center gap-4 shrink-0">
+                      <span className="font-sans text-sm md:text-base text-[#C9A84C] tracking-wide whitespace-nowrap">
+                        {s.price}
+                      </span>
+                      <a
+                        href={
+                          s.bokadirektId
+                            ? `https://www.bokadirekt.se/places/delsol-skonhetsvard-43012?sids=${s.bokadirektId}`
+                            : treatment.bokadirektUrl
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="border border-[#C9A84C] text-[#C9A84C] px-3 py-1.5 text-[9px] uppercase tracking-[0.2em] hover:bg-[#C9A84C] hover:text-[#0A0A0A] transition-all duration-300 whitespace-nowrap"
+                        data-testid={`service-book-${i}`}
+                      >
+                        BOKA
+                      </a>
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -329,7 +344,7 @@ export default function TreatmentPage() {
       )}
 
       {/* CTA */}
-      <section className="py-20 md:py-40 px-5 bg-[#0A0A0A] text-center" data-testid="treatment-cta">
+      <section className="py-20 md:py-32 px-5 bg-[#0A0A0A] text-center" data-testid="treatment-cta">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -345,17 +360,40 @@ export default function TreatmentPage() {
             Redo att boka din {treatment.title.toLowerCase()}?
           </p>
           <p className="font-sans text-sm text-[#888888] tracking-wide max-w-sm text-center">
-            Kontakta oss för en kostnadsfri konsultation. Vi hjälper dig att hitta rätt behandling för just din hud.
+            Boka direkt i vår kalender — enkelt och snabbt.
           </p>
           <a
-            href="/#boka"
+            href={treatment.bokadirektUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-4 bg-[#C9A84C] text-[#0A0A0A] px-12 py-5 text-[11px] uppercase tracking-[0.3em] hover:bg-[#B8973B] transition-all duration-400 inline-block font-medium"
             data-testid="treatment-book-btn"
           >
             BOKA TID
           </a>
+          <a
+            href="https://www.bokadirekt.se/places/delsol-skonhetsvard-43012?sids=1751760"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#666666] text-[10px] uppercase tracking-[0.2em] hover:text-[#C9A84C] transition-colors duration-300"
+          >
+            Kostnadsfri konsultation →
+          </a>
         </motion.div>
       </section>
+
+      {/* Sticky booking bar — mobile */}
+      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden" data-testid="sticky-book-bar">
+        <a
+          href={treatment.bokadirektUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-3 w-full bg-[#C9A84C] text-[#0A0A0A] py-4 text-[11px] uppercase tracking-[0.3em] font-medium"
+        >
+          <span>BOKA TID</span>
+          <span className="text-base leading-none">→</span>
+        </a>
+      </div>
 
       {/* Footer */}
       <footer className="py-10 px-5 md:px-12 bg-[#0A0A0A] border-t border-[#1A1A1A]">
