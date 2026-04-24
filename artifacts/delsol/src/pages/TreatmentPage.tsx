@@ -77,20 +77,22 @@ export default function TreatmentPage() {
             {treatment.tagline}
           </motion.p>
 
-          <motion.a
-            href="#priser"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.9 }}
-            className="mt-6 self-start text-[#C9A84C]/80 font-sans text-[10px] uppercase tracking-[0.3em] hover:text-[#C9A84C] transition-colors duration-300 flex items-center gap-2"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("priser")?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            <span>SE PRISER</span>
-            <span className="text-base leading-none">↓</span>
-          </motion.a>
+          {treatment.services && treatment.services.length > 0 && (
+            <motion.a
+              href="#priser"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: 0.9 }}
+              className="mt-6 self-start text-[#C9A84C]/80 font-sans text-[10px] uppercase tracking-[0.3em] hover:text-[#C9A84C] transition-colors duration-300 flex items-center gap-2"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("priser")?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              <span>SE PRISER</span>
+              <span className="text-base leading-none">↓</span>
+            </motion.a>
+          )}
         </div>
       </section>
 
