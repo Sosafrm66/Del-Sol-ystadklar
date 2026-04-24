@@ -27,7 +27,7 @@ export default function TreatmentPage() {
     <div className="bg-[#F5F0E8] min-h-screen text-[#0A0A0A] selection:bg-[#C9A84C] selection:text-[#0A0A0A] pb-16 md:pb-0">
       <Navigation dark />
 
-      {/* Hero — oförändrad */}
+      {/* Hero — layout och höjd oförändrad; enda tillägget är "SE PRISER"-länken */}
       <section className="relative h-[70vh] md:h-[90vh] w-full overflow-hidden bg-[#0A0A0A]" data-testid="treatment-hero">
         <motion.div
           initial={{ scale: 1.05 }}
@@ -43,7 +43,8 @@ export default function TreatmentPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/30 via-transparent to-[#0A0A0A]/80" />
         </motion.div>
 
-        <div className="relative z-10 h-full flex flex-col justify-end pb-12 md:pb-20 px-5 md:px-16">
+        {/* pb-16 md:pb-24 — original oförändrad */}
+        <div className="relative z-10 h-full flex flex-col justify-end pb-16 md:pb-24 px-5 md:px-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -68,8 +69,9 @@ export default function TreatmentPage() {
             {treatment.title}
           </motion.h1>
 
+          {/* mt-5 — original oförändrad */}
           <motion.p
-            className="text-[#D4B896] font-sans font-light text-xs md:text-sm uppercase tracking-[0.25em] mt-4 max-w-md"
+            className="text-[#D4B896] font-sans font-light text-xs md:text-sm uppercase tracking-[0.25em] mt-5 max-w-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.6 }}
@@ -77,7 +79,7 @@ export default function TreatmentPage() {
             {treatment.tagline}
           </motion.p>
 
-          {/* SE PRISER-länk */}
+          {/* SE PRISER ↓ — nytt tillägg */}
           <motion.a
             href="#priser"
             initial={{ opacity: 0 }}
@@ -95,8 +97,8 @@ export default function TreatmentPage() {
         </div>
       </section>
 
-      {/* Intro */}
-      <section className="py-8 md:py-20 px-5 md:px-16 bg-[#F5F0E8]">
+      {/* Intro — py-16 md:py-32 → py-8 md:py-24 */}
+      <section className="py-8 md:py-24 px-5 md:px-16 bg-[#F5F0E8]">
         <div className="max-w-[900px] mx-auto">
           <motion.p
             className="font-serif italic leading-tight text-[#0A0A0A]"
@@ -112,9 +114,9 @@ export default function TreatmentPage() {
         </div>
       </section>
 
-      {/* Services & Pricing — direkt efter intro */}
+      {/* Services & Pricing — flyttad direkt efter intro; py-16 md:py-32 → py-8 md:py-24 */}
       {treatment.services && treatment.services.length > 0 && (
-        <section id="priser" className="py-8 md:py-20 px-5 md:px-16 bg-[#F5F0E8]" data-testid="treatment-services">
+        <section id="priser" className="py-8 md:py-24 px-5 md:px-16 bg-[#F5F0E8]" data-testid="treatment-services">
           <div className="max-w-[900px] mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -122,7 +124,7 @@ export default function TreatmentPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.9 }}
             >
-              <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-8">PRISER</div>
+              <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-10">PRISER</div>
               <div className="flex flex-col">
                 {treatment.services.map((s, i) => (
                   <motion.div
@@ -130,8 +132,8 @@ export default function TreatmentPage() {
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: i * 0.05 }}
-                    className={`flex items-center justify-between gap-4 py-4 ${
+                    transition={{ duration: 0.6, delay: i * 0.06 }}
+                    className={`flex items-center justify-between gap-4 py-5 ${
                       i < treatment.services!.length - 1 ? "border-b border-[#D4B896]/50" : ""
                     }`}
                     data-testid={`service-row-${i}`}
@@ -162,16 +164,16 @@ export default function TreatmentPage() {
         </section>
       )}
 
-      {/* Description + Benefits */}
-      <section className="py-0 md:py-8 pb-8 md:pb-20 px-5 md:px-16 bg-[#F5F0E8]">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+      {/* Description + Benefits — pb-16 md:pb-32 → pb-8 md:pb-24 */}
+      <section className="py-0 md:py-8 pb-8 md:pb-24 px-5 md:px-16 bg-[#F5F0E8]">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1 }}
           >
-            <div className="w-10 h-[1px] bg-[#C9A84C] mb-6" />
+            <div className="w-10 h-[1px] bg-[#C9A84C] mb-8" />
             <p className="font-sans text-sm md:text-base text-[#444444] leading-relaxed tracking-wide">
               {treatment.description}
             </p>
@@ -183,8 +185,8 @@ export default function TreatmentPage() {
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.1 }}
           >
-            <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-6">FÖRDELAR</div>
-            <ul className="flex flex-col gap-3">
+            <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-8">FÖRDELAR</div>
+            <ul className="flex flex-col gap-4">
               {treatment.benefits.map((b, i) => (
                 <motion.li
                   key={i}
@@ -192,7 +194,7 @@ export default function TreatmentPage() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: i * 0.07 }}
-                  className="flex items-start gap-4 border-b border-[#D4B896]/40 pb-3"
+                  className="flex items-start gap-4 border-b border-[#D4B896]/40 pb-4"
                   data-testid={`benefit-${i}`}
                 >
                   <span className="text-[#C9A84C] mt-1 shrink-0">—</span>
@@ -204,9 +206,9 @@ export default function TreatmentPage() {
         </div>
       </section>
 
-      {/* Practical Info */}
+      {/* Practical Info — py-16 md:py-24 → py-10 md:py-20 */}
       <section className="py-10 md:py-20 px-5 md:px-16 bg-[#E8DDD0]">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
           {[
             { label: "BEHANDLINGSTID", value: treatment.duration },
             { label: "PASSAR FÖR", value: treatment.suitable },
@@ -220,8 +222,8 @@ export default function TreatmentPage() {
               transition={{ duration: 0.8, delay: i * 0.1 }}
               data-testid={`info-block-${i}`}
             >
-              <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-3">{item.label}</div>
-              <div className="w-8 h-[1px] bg-[#C9A84C]/50 mb-4" />
+              <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-4">{item.label}</div>
+              <div className="w-8 h-[1px] bg-[#C9A84C]/50 mb-5" />
               <p className="font-sans text-sm text-[#555555] leading-relaxed tracking-wide">{item.value}</p>
             </motion.div>
           ))}
@@ -230,16 +232,16 @@ export default function TreatmentPage() {
 
       {/* Before / After gallery — Fillers only */}
       {treatment.slug === "fillers" && (
-        <section className="py-8 md:py-20 px-5 md:px-16 bg-[#F5F0E8]" data-testid="before-after-section">
+        <section className="py-16 md:py-32 px-5 md:px-16 bg-[#F5F0E8]" data-testid="before-after-section">
           <div className="max-w-[1200px] mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.9 }}
-              className="mb-10"
+              className="mb-12"
             >
-              <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-3">VERKLIGA RESULTAT</div>
+              <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-4">VERKLIGA RESULTAT</div>
               <p className="font-serif italic text-[#0A0A0A] text-xl md:text-2xl max-w-md">
                 Verkliga resultat från kliniken
               </p>
@@ -304,14 +306,14 @@ export default function TreatmentPage() {
 
       {/* Product showcase — Skinbooster only */}
       {treatment.slug === "skinbooster" && (
-        <section className="py-8 md:py-20 px-5 md:px-16 bg-[#0A0A0A]" data-testid="products-section">
+        <section className="py-16 md:py-32 px-5 md:px-16 bg-[#0A0A0A]" data-testid="products-section">
           <div className="max-w-[1200px] mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.9 }}
-              className="mb-10"
+              className="mb-12"
             >
               <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-3">PRODUKTERNA VI ANVÄNDER</div>
               <p className="font-serif italic text-[#F5F0E8] text-lg md:text-2xl max-w-lg">
@@ -352,13 +354,13 @@ export default function TreatmentPage() {
       )}
 
       {/* CTA */}
-      <section className="py-16 md:py-28 px-5 bg-[#0A0A0A] text-center" data-testid="treatment-cta">
+      <section className="py-20 md:py-32 px-5 bg-[#0A0A0A] text-center" data-testid="treatment-cta">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
-          className="flex flex-col items-center gap-6"
+          className="flex flex-col items-center gap-8"
         >
           <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em]">NÄSTA STEG</div>
           <p
@@ -374,7 +376,7 @@ export default function TreatmentPage() {
             href={treatment.bokadirektUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 bg-[#C9A84C] text-[#0A0A0A] px-12 py-5 text-[11px] uppercase tracking-[0.3em] hover:bg-[#B8973B] transition-all duration-400 inline-block font-medium"
+            className="mt-4 bg-[#C9A84C] text-[#0A0A0A] px-12 py-5 text-[11px] uppercase tracking-[0.3em] hover:bg-[#B8973B] transition-all duration-400 inline-block font-medium"
             data-testid="treatment-book-btn"
           >
             BOKA TID
