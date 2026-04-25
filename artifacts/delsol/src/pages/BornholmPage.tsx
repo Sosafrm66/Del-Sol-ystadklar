@@ -1,44 +1,25 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Navigation from "@/components/Navigation";
-import { BOKADIREKT_BASE } from "@/data/treatments";
+import { treatments, BOKADIREKT_BASE } from "@/data/treatments";
 
-const BOKA_BASE = "https://www.bokadirekt.se/boka-tjanst/delsol-skonhetsvard-43012";
+const botoxServices = treatments.find((t) => t.slug === "botox")?.services ?? [];
+const fillersServices = treatments.find((t) => t.slug === "fillers")?.services ?? [];
+const skinboosterServices = treatments.find((t) => t.slug === "skinbooster")?.services ?? [];
 
 const FEATURED = [
-  {
-    name: "Botox 1 område",
-    duration: "15 min",
-    price: "1 900 kr",
-    url: `${BOKA_BASE}/botox-1-omrade-1707580`,
-  },
-  {
-    name: "Fillers (Revolax 1,1 ml)",
-    duration: "30 min",
-    price: "2 500 kr",
-    url: `${BOKA_BASE}/fillers-1692280`,
-  },
-  {
-    name: "Profhilo 2 ml",
-    duration: "45 min",
-    price: "3 000 kr",
-    url: `${BOKA_BASE}/profhilo-2ml-1756084`,
-  },
-  {
-    name: "Mini lyx paket (Botox 3 områden + Fillers 1 ml)",
-    duration: "35 min",
-    price: "5 500 kr",
-    url: `${BOKA_BASE}/mini-lyx-paket-1707573`,
-  },
-];
+  botoxServices.find((s) => s.name === "Botox 1 område"),
+  fillersServices.find((s) => s.name.startsWith("Fillers (Revolax")),
+  skinboosterServices.find((s) => s.name === "Profhilo 2ml"),
+].filter(Boolean) as NonNullable<(typeof botoxServices)[number]>[];
 
 const FAQS = [
   {
-    q: "Behöver jag konsultation innan behandling?",
-    a: "Ja — alla behandlingar kräver konsultation innan. Konsultationen är kostnadsfri och ingår alltid. Boka via Bokadirekt så planerar vi allt i ett besök.",
+    q: "Behöver jag boka i förväg?",
+    a: "Ja — alla behandlingar kräver konsultation och förbokning. Boka enkelt via Bokadirekt och välj behandling, datum och tid som passar dig.",
   },
   {
-    q: "Kan jag kombinera behandling med en dagsutflykt?",
+    q: "Kan jag kombinera behandling med dagsutflykt?",
     a: "Absolut. Ystads medeltida stadskärna, stränder och restauranger ligger ett stenkast från kliniken — ett perfekt tillägg till din behandlingsdag.",
   },
   {
@@ -49,32 +30,25 @@ const FAQS = [
     q: "Gäller svenska priser?",
     a: "Ja, alla priser anges i svenska kronor (SEK). Du kan enkelt växla DKK till SEK via din bank eller kort.",
   },
-  {
-    q: "Hur bokar jag tid?",
-    a: "Enklast via vår bokningssida på Bokadirekt — välj behandling, datum och tid. Du kan också ringa oss på 070-485 68 00.",
-  },
 ];
 
 export default function BornholmPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
-    document.title = "Skönhetsklinik i Ystad för Bornholmsbor | DelSol Skönhetsvård";
+    const prevTitle = document.title;
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute(
-        "content",
-        "Bor du på Bornholm? Med Bornholmslinjen tar det bara 1 h 20 min till DelSol Skönhetsvård i Ystad. Botox, fillers och skinbooster av leg. sjuksköterska. Kostnadsfri konsultation ingår."
-      );
-    }
+    const prevDesc = meta?.getAttribute("content") ?? "";
+
+    document.title = "Skönhetsklinik i Ystad för Bornholmsbor | DelSol Skönhetsvård";
+    meta?.setAttribute(
+      "content",
+      "Bor du på Bornholm? Med Bornholmslinjen tar det bara 1 h 20 min till DelSol Skönhetsvård i Ystad. Botox, fillers och skinbooster av leg. sjuksköterska. Kostnadsfri konsultation ingår."
+    );
+
     return () => {
-      document.title = "DelSol Skönhetsvård Ystad | Botox, Fillers & Ansiktsbehandlingar";
-      if (meta) {
-        meta.setAttribute(
-          "content",
-          "Lyxig skönhetsklinik i Ystad. Vi erbjuder professionell botox, fillers, kemisk peeling, laserbehandling och ansiktsbehandlingar. Boka din tid idag."
-        );
-      }
+      document.title = prevTitle;
+      meta?.setAttribute("content", prevDesc);
     };
   }, []);
 
@@ -251,25 +225,19 @@ export default function BornholmPage() {
             >
               <div className="text-[#C9A84C] text-[10px] uppercase tracking-[0.3em] mb-6">VÅRA BEHANDLINGAR</div>
               <div className="flex flex-col">
-                {[
-                  { name: "Botox", slug: "botox" },
-                  { name: "Fillers", slug: "fillers" },
-                  { name: "Skinbooster", slug: "skinbooster" },
-                  { name: "PRP-behandling", slug: "prp" },
-                  { name: "Prostrolane", slug: "prostrolane" },
-                ].map((t, i) => (
+                {treatments.map((t, i) => (
                   <a
                     key={t.slug}
-                    href={`/behandlingar/${t.slug}`}
+                    href={t.bokadirektUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group flex items-center justify-between border-b border-[#2A2A2A] py-4 hover:border-[#C9A84C] transition-colors duration-400"
                   >
-                    <span
-                      className="font-serif text-lg md:text-xl text-[#F5F0E8] group-hover:text-[#C9A84C] transition-colors duration-400"
-                    >
-                      {t.name}
+                    <span className="font-serif text-lg md:text-xl text-[#F5F0E8] group-hover:text-[#C9A84C] transition-colors duration-400">
+                      {t.title}
                     </span>
-                    <span className="text-[#C9A84C] opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-lg">
-                      →
+                    <span className="text-[#C9A84C] text-[9px] uppercase tracking-[0.2em] opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#C9A84C] px-2 py-1 shrink-0 ml-4">
+                      BOKA
                     </span>
                   </a>
                 ))}
@@ -319,7 +287,7 @@ export default function BornholmPage() {
                     {s.price}
                   </span>
                   <a
-                    href={s.url}
+                    href={s.bokadirektUrl ?? BOKADIREKT_BASE}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="border border-[#C9A84C] text-[#C9A84C] px-3 py-1.5 text-[9px] uppercase tracking-[0.2em] hover:bg-[#C9A84C] hover:text-[#0A0A0A] transition-all duration-300 whitespace-nowrap"
@@ -338,7 +306,7 @@ export default function BornholmPage() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="font-sans text-xs text-[#AAAAAA] tracking-wide leading-relaxed border-t border-[#D4B896]/40 pt-5"
           >
-            Alla behandlingar kräver konsultation innan — kostnadsfri och ingår alltid. Välj behandling och tid via Bokadirekt så planerar vi konsultationen i samma besök.
+            Alla behandlingar kräver konsultation innan — kostnadsfri och ingår alltid i ditt första besök.
           </motion.p>
         </div>
       </section>
@@ -377,7 +345,10 @@ export default function BornholmPage() {
                   className="w-full flex items-start justify-between gap-6 py-5 text-left"
                 >
                   <span className="font-serif text-base md:text-lg text-[#0A0A0A] leading-snug">{faq.q}</span>
-                  <span className="text-[#C9A84C] text-lg shrink-0 mt-0.5 transition-transform duration-300" style={{ transform: openFaq === i ? "rotate(45deg)" : "rotate(0deg)" }}>
+                  <span
+                    className="text-[#C9A84C] text-lg shrink-0 mt-0.5 transition-transform duration-300"
+                    style={{ transform: openFaq === i ? "rotate(45deg)" : "rotate(0deg)" }}
+                  >
                     +
                   </span>
                 </button>
@@ -429,7 +400,7 @@ export default function BornholmPage() {
               href="tel:+46704856800"
               className="border border-[#444444] text-[#888888] px-10 py-5 text-[11px] uppercase tracking-[0.3em] hover:border-[#C9A84C] hover:text-[#C9A84C] transition-all duration-400 inline-block"
             >
-              RING OSS
+              KONTAKTA OSS
             </a>
           </div>
         </motion.div>
