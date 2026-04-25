@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import treatmentsVideo from "@assets/SnapInsta.to_AQP_yyjOirEhPiD9Qrw-DnNWS_wJ_ENqkaq07ebs90ZZZzEln_1776954956102.mp4";
-import clinicVideo from "@assets/Black_and_White_Elegant_We_Are_Open_Mobile_Video_1777126540847.mov";
 import Navigation from "@/components/Navigation";
 import TreatmentPage from "@/pages/TreatmentPage";
 import BornholmPage from "@/pages/BornholmPage";
@@ -254,7 +253,7 @@ const About = () => (
         transition={{ duration: 1.5 }}
       >
         <video
-          src={clinicVideo}
+          src="/videos/clinic.mp4"
           autoPlay
           muted
           loop
