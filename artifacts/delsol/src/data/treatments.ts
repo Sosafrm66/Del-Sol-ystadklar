@@ -180,7 +180,7 @@ export const treatments: Treatment[] = [
     intro:
       "Skinbooster-behandlingar tillför fukt och näring djupt in i huden — och stimulerar din huds egna processer för att bilda kollagen och elastin för varaktiga, strålande resultat.",
     description:
-      "Vi erbjuder tre ledande skinbooster-produkter: Profhilo återställer nivån av hyaluronsyra, förbättrar hudens struktur, elasticitet och fuktbalans med en tydlig uppstramande verkan. Ejal 40 stimulerar hudceller att producera kollagen och elastin för fasthet och smidighet. Sunekos 200 kombinerar ren hyaluronsyra med en patenterad aminosyrablandning för att tillföra volym och stärka upp huden. Resultaten syns omedelbart och förbättras ytterligare under veckorna efter behandlingen.",
+      "Vi erbjuder fyra ledande skinbooster-produkter: Profhilo återställer nivån av hyaluronsyra, förbättrar hudens struktur, elasticitet och fuktbalans med en tydlig uppstramande verkan. Profhilo Structura ger djupgående strukturellt stöd och är särskilt effektiv för slapp hud på kroppen. Ejal 40 stimulerar hudceller att producera kollagen och elastin för fasthet och smidighet. Ameela är en biostimulator baserad på polynukleotider som förnyar och reparerar huden inifrån. Resultaten syns omedelbart och förbättras ytterligare under veckorna efter behandlingen.",
     benefits: [
       "Djup återfuktning och lyster inifrån",
       "Stimulering av kollagen och elastin",
@@ -203,22 +203,16 @@ export const treatments: Treatment[] = [
         bokadirektUrl: `${BOKA_BASE}/ejal-40-1980274`,
       },
       {
-        name: "Sunekos 200",
-        duration: "30 min",
-        price: "2 500 kr",
-        bokadirektUrl: `${BOKA_BASE}/sunekos-200-1822792`,
+        name: "Profhilo Structura",
+        duration: "45 min",
+        price: "3 000 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}`,
       },
       {
-        name: "Sunekos 200 × 2 behandlingar",
-        duration: "30 min",
-        price: "4 500 kr",
-        bokadirektUrl: `${BOKA_BASE}/sunekos-200x2-behandlingar-1822794`,
-      },
-      {
-        name: "Sunekos 200 × 3 behandlingar",
-        duration: "30 min",
-        price: "6 500 kr",
-        bokadirektUrl: `${BOKA_BASE}/sunekos-200x-3-behandlingar-1822793`,
+        name: "Ameela",
+        duration: "45 min",
+        price: "3 500 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}`,
       },
       {
         name: "Profhilo 2ml",
