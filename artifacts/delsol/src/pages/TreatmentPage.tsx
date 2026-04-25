@@ -238,8 +238,8 @@ export default function TreatmentPage() {
         </div>
       </section>
 
-      {/* Before / After gallery — Botox & Fillers */}
-      {(treatment.slug === "fillers" || treatment.slug === "botox") && (
+      {/* Before / After gallery — Botox, Fillers & PRP */}
+      {(treatment.slug === "fillers" || treatment.slug === "botox" || treatment.slug === "prp") && (
         <section className="py-16 md:py-32 px-5 md:px-16 bg-[#F5F0E8]" data-testid="before-after-section">
           <div className="max-w-[1200px] mx-auto">
             <motion.div
@@ -258,12 +258,12 @@ export default function TreatmentPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6 mb-3 md:mb-6">
               {[
                 {
-                  src: treatment.slug === "botox" ? "/images/before-botox.jpeg" : "/images/before-fillers.jpeg",
+                  src: treatment.slug === "botox" ? "/images/before-botox.jpeg" : treatment.slug === "prp" ? "/images/before-prp.jpeg" : "/images/before-fillers.jpeg",
                   label: "FÖRE",
                   delay: 0,
                 },
                 {
-                  src: treatment.slug === "botox" ? "/images/after-botox.jpeg" : "/images/after-fillers.jpeg",
+                  src: treatment.slug === "botox" ? "/images/after-botox.jpeg" : treatment.slug === "prp" ? "/images/after-prp.jpeg" : "/images/after-fillers.jpeg",
                   label: "EFTER",
                   delay: 0.1,
                 },
