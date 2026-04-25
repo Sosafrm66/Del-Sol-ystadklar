@@ -282,6 +282,21 @@ const EditorialQuote = () => (
   </section>
 );
 
+/* ─── Brand Video ────────────────────────────────────────────────────────────── */
+
+const BrandVideo = () => (
+  <section className="w-full bg-[#0A0A0A] overflow-hidden" data-testid="section-brand-video">
+    <video
+      src="/videos/video2.mp4"
+      autoPlay
+      muted
+      loop
+      playsInline
+      className="w-full max-h-[80vh] object-cover"
+    />
+  </section>
+);
+
 /* ─── Gallery ────────────────────────────────────────────────────────────────── */
 
 const Gallery = () => (
@@ -466,6 +481,7 @@ function HomePage() {
       <TreatmentsSection />
       <About />
       <EditorialQuote />
+      <BrandVideo />
       <Gallery />
       <Contact />
       <Footer />
