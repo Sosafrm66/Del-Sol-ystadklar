@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     q: "Vilka betalningsmetoder accepteras?",
-    a: "Vi tar emot Swish, bankkort och faktura. Betalning sker på plats efter behandlingen.",
+    a: "Vi tar emot Swish och bankkort. Betalning sker på plats efter behandlingen.",
   },
   {
     q: "Gäller svenska priser?",
@@ -228,16 +228,14 @@ export default function BornholmPage() {
                 {treatments.map((t, i) => (
                   <a
                     key={t.slug}
-                    href={t.bokadirektUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`/behandlingar/${t.slug}`}
                     className="group flex items-center justify-between border-b border-[#2A2A2A] py-4 hover:border-[#C9A84C] transition-colors duration-400"
                   >
                     <span className="font-serif text-lg md:text-xl text-[#F5F0E8] group-hover:text-[#C9A84C] transition-colors duration-400">
                       {t.title}
                     </span>
                     <span className="text-[#C9A84C] text-[9px] uppercase tracking-[0.2em] opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#C9A84C] px-2 py-1 shrink-0 ml-4">
-                      BOKA
+                      LÄS MER
                     </span>
                   </a>
                 ))}
