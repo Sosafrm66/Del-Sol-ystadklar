@@ -300,8 +300,8 @@ const Gallery = () => (
         data-testid="gallery-image-1"
       >
         <img
-          src="/images/gallery-1.png"
-          alt="Skönhetsbehandling resultat"
+          src="/images/gallery-1.jpeg"
+          alt="Fillers läppar resultat"
           className="w-full h-full object-cover"
         />
       </motion.div>
@@ -314,8 +314,8 @@ const Gallery = () => (
         data-testid="gallery-image-2"
       >
         <img
-          src="/images/gallery-2.png"
-          alt="Hudvård och estetisk behandling"
+          src="/images/gallery-2.jpeg"
+          alt="Fillers läppar resultat"
           className="w-full h-full object-cover"
         />
       </motion.div>
