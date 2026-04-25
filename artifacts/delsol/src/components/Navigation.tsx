@@ -22,6 +22,7 @@ export default function Navigation({ dark = false }: NavigationProps) {
     { label: "BEHANDLINGAR", href: "/#behandlingar" },
     { label: "OM OSS", href: "/#om-oss" },
     { label: "KONTAKT", href: "/#boka" },
+    { label: "BORNHOLM", href: "/bornholm" },
   ];
 
   const hasDarkBg = scrolled || menuOpen || dark;
