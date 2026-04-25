@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion"
 import treatmentsVideo from "@assets/SnapInsta.to_AQP_yyjOirEhPiD9Qrw-DnNWS_wJ_ENqkaq07ebs90ZZZzEln_1776954956102.mp4";
 import Navigation from "@/components/Navigation";
 import TreatmentPage from "@/pages/TreatmentPage";
+import BornholmPage from "@/pages/BornholmPage";
 import { treatments } from "@/data/treatments";
 
 /* ─── Hero ─────────────────────────────────────────────────────────────────── */
@@ -437,8 +438,13 @@ const Footer = () => (
           070-485 68 00
         </a>
       </div>
-      <div className="text-[10px] uppercase tracking-[0.15em] text-[#444444]">
-        © {new Date().getFullYear()} DelSol Skönhetsvård
+      <div className="flex flex-col items-center md:items-end gap-1">
+        <div className="text-[10px] uppercase tracking-[0.15em] text-[#444444]">
+          © {new Date().getFullYear()} DelSol Skönhetsvård
+        </div>
+        <a href="/bornholm" className="text-[10px] uppercase tracking-[0.15em] text-[#333333] hover:text-[#C9A84C] transition-colors duration-300">
+          Kunder från Bornholm →
+        </a>
       </div>
     </div>
   </footer>
@@ -478,6 +484,7 @@ export default function App() {
       <Switch>
         <Route path="/behandlingar/botox-fillers" component={RedirectFillersPage} />
         <Route path="/behandlingar/:slug" component={TreatmentPage} />
+        <Route path="/bornholm" component={BornholmPage} />
         <Route path="/" component={HomePage} />
         <Route>
           <div className="min-h-screen bg-[#F5F0E8] flex items-center justify-center">

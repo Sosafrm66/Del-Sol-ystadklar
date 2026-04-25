@@ -163,6 +163,15 @@ export default function TreatmentPage() {
         </section>
       )}
 
+      {/* Consultation note */}
+      <section className="pb-6 md:pb-10 px-5 md:px-16 bg-[#F5F0E8]">
+        <div className="max-w-[900px] mx-auto border-t border-[#D4B896]/40 pt-5">
+          <p className="font-sans text-xs text-[#AAAAAA] tracking-wide leading-relaxed">
+            Alla behandlingar kräver konsultation innan — kostnadsfri och ingår alltid i ditt första besök.
+          </p>
+        </div>
+      </section>
+
       {/* Description + Benefits */}
       <section className="py-0 md:py-8 pb-8 md:pb-24 px-5 md:px-16 bg-[#F5F0E8]">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
@@ -229,8 +238,8 @@ export default function TreatmentPage() {
         </div>
       </section>
 
-      {/* Before / After gallery — Fillers only */}
-      {treatment.slug === "fillers" && (
+      {/* Before / After gallery — Botox & Fillers */}
+      {(treatment.slug === "fillers" || treatment.slug === "botox") && (
         <section className="py-16 md:py-32 px-5 md:px-16 bg-[#F5F0E8]" data-testid="before-after-section">
           <div className="max-w-[1200px] mx-auto">
             <motion.div
@@ -248,8 +257,16 @@ export default function TreatmentPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6 mb-3 md:mb-6">
               {[
-                { src: "/images/before-fillers.jpeg", label: "FÖRE", delay: 0 },
-                { src: "/images/after-fillers.jpeg", label: "EFTER", delay: 0.1 },
+                {
+                  src: treatment.slug === "botox" ? "/images/before-botox.jpeg" : "/images/before-fillers.jpeg",
+                  label: "FÖRE",
+                  delay: 0,
+                },
+                {
+                  src: treatment.slug === "botox" ? "/images/after-botox.jpeg" : "/images/after-fillers.jpeg",
+                  label: "EFTER",
+                  delay: 0.1,
+                },
               ].map(({ src, label, delay }) => (
                 <motion.div
                   key={label}
@@ -262,7 +279,7 @@ export default function TreatmentPage() {
                 >
                   <img
                     src={src}
-                    alt={`Läppfillers ${label.toLowerCase()}`}
+                    alt={`${treatment.title} ${label.toLowerCase()}`}
                     className="w-full h-[56vw] md:h-[420px] object-cover object-center"
                   />
                   <div className="absolute top-4 left-4">
@@ -274,7 +291,7 @@ export default function TreatmentPage() {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
+            {treatment.slug === "fillers" && <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
               {[
                 { src: "/images/result-lips-composite.jpeg", caption: "Läppfillers — volym och kontur", delay: 0 },
                 { src: "/images/result-chin-composite.jpeg", caption: "Fillers — käklinje & haka", delay: 0.1 },
@@ -298,7 +315,7 @@ export default function TreatmentPage() {
                   </div>
                 </motion.div>
               ))}
-            </div>
+            </div>}
           </div>
         </section>
       )}
