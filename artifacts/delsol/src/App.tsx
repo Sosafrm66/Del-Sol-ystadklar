@@ -463,6 +463,9 @@ const Footer = () => (
         <a href="/bornholm" className="text-[10px] uppercase tracking-[0.15em] text-[#333333] hover:text-[#C9A84C] transition-colors duration-300">
           Kunder från Bornholm →
         </a>
+        <a href="https://clearstepdigital.se" target="_blank" rel="noopener noreferrer" className="text-[9px] tracking-[0.1em] text-[#2a2a2a] hover:text-[#444444] transition-colors duration-300">
+          Design by Clearstep Digital
+        </a>
       </div>
     </div>
   </footer>
