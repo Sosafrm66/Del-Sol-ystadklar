@@ -51,7 +51,7 @@ export const treatments: Treatment[] = [
       {
         name: "Botox 1 område",
         duration: "15 min",
-        price: "1 900 kr",
+        price: "2 500 kr",
         bokadirektUrl: `${BOKA_BASE}/botox-1-omrade-1707580`,
       },
       {
@@ -123,9 +123,9 @@ export const treatments: Treatment[] = [
         bokadirektUrl: `${BOKA_BASE}/fillers-0-5ml-2401445`,
       },
       {
-        name: "Fillers (Revolax 1,1ml / Stylage M)",
+        name: "Fillers 1 ml",
         duration: "30 min",
-        price: "2 500 kr",
+        price: "3 500 kr",
         bokadirektUrl: `${BOKA_BASE}/fillers-1692280`,
       },
       {
@@ -223,7 +223,7 @@ export const treatments: Treatment[] = [
       {
         name: "Profhilo 2ml",
         duration: "45 min",
-        price: "3 000 kr",
+        price: "3 900 kr",
         bokadirektUrl: `${BOKA_BASE}/profhilo-2ml-1756084`,
       },
       {
