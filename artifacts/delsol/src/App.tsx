@@ -177,7 +177,7 @@ const TreatmentsSection = () => {
                     {t.tagline}
                   </p>
                 </div>
-                <span className="text-[#C9A84C] opacity-0 group-hover:opacity-100 transition-opacity duration-400 text-xl ml-6 shrink-0">
+                <span className="text-[#C9A84C] opacity-40 group-hover:opacity-100 transition-opacity duration-400 text-xl ml-6 shrink-0">
                   →
                 </span>
               </div>
