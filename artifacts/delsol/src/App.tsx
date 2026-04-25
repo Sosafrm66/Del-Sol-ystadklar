@@ -326,7 +326,7 @@ const HOURS = [
   { day: "Tisdag", time: "10:00 – 20:00" },
   { day: "Onsdag", time: "10:00 – 20:00" },
   { day: "Torsdag", time: "10:00 – 20:00" },
-  { day: "Fredag", time: "10:00 – 15:30" },
+  { day: "Fredag", time: "10:00 – 18:00" },
   { day: "Lördag", time: "10:00 – 15:00" },
   { day: "Söndag", time: "Stängt" },
 ];
