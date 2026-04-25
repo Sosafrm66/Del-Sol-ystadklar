@@ -24,7 +24,7 @@ export default function TreatmentPage() {
   }
 
   return (
-    <div className="bg-[#F5F0E8] min-h-screen text-[#0A0A0A] selection:bg-[#C9A84C] selection:text-[#0A0A0A] pb-16 md:pb-0">
+    <div className="bg-[#F5F0E8] min-h-screen text-[#0A0A0A] selection:bg-[#C9A84C] selection:text-[#0A0A0A]">
       <Navigation dark />
 
       {/* Hero */}
@@ -390,19 +390,6 @@ export default function TreatmentPage() {
           </a>
         </motion.div>
       </section>
-
-      {/* Sticky booking bar — mobile */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden" data-testid="sticky-book-bar">
-        <a
-          href={treatment.bokadirektUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-3 w-full bg-[#C9A84C] text-[#0A0A0A] py-4 text-[11px] uppercase tracking-[0.3em] font-medium"
-        >
-          <span>BOKA TID</span>
-          <span className="text-base leading-none">→</span>
-        </a>
-      </div>
 
       {/* Footer */}
       <footer className="py-10 px-5 md:px-12 bg-[#0A0A0A] border-t border-[#1A1A1A]">
