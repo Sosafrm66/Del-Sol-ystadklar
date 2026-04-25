@@ -3,15 +3,13 @@ import { motion } from "framer-motion";
 import Navigation from "@/components/Navigation";
 import { treatments, BOKADIREKT_BASE } from "@/data/treatments";
 
-const botox = treatments.find((t) => t.slug === "botox");
-const fillers = treatments.find((t) => t.slug === "fillers");
-const skinbooster = treatments.find((t) => t.slug === "skinbooster");
+const BOKA_BASE = "https://www.bokadirekt.se/boka-tjanst/delsol-skonhetsvard-43012";
 
 const FEATURED = [
-  botox?.services?.find((s) => s.name === "Botox 1 område"),
-  fillers?.services?.find((s) => s.name.startsWith("Fillers (Revolax")),
-  skinbooster?.services?.find((s) => s.name === "Profhilo 2ml"),
-].filter((s): s is NonNullable<typeof s> => Boolean(s));
+  { name: "Botox 1 område", price: "2 500 kr", duration: "15 min", bokadirektUrl: `${BOKA_BASE}/botox-1-omrade-1707580` },
+  { name: "Fillers 1 ml", price: "3 500 kr", duration: "30 min", bokadirektUrl: `${BOKA_BASE}/fillers-1692280` },
+  { name: "Skinbooster Profhilo", price: "3 900 kr", duration: "45 min", bokadirektUrl: `${BOKA_BASE}/profhilo-2ml-1756084` },
+];
 
 const FAQS = [
   {
