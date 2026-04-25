@@ -397,7 +397,7 @@ export default function BornholmPage() {
               BOKA TID
             </a>
             <a
-              href="tel:+46704856800"
+              href="tel:+46704856825"
               className="border border-[#444444] text-[#888888] px-10 py-5 text-[11px] uppercase tracking-[0.3em] hover:border-[#C9A84C] hover:text-[#C9A84C] transition-all duration-400 inline-block"
             >
               KONTAKTA OSS
@@ -414,7 +414,7 @@ export default function BornholmPage() {
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-[10px] uppercase tracking-[0.2em] text-[#666666]">
             <span>Pilgränd 4, Ystad</span>
             <span className="hidden md:block">·</span>
-            <a href="tel:+46704856800" className="hover:text-[#C9A84C] transition-colors duration-300">070-485 68 00</a>
+            <a href="tel:+46704856825" className="hover:text-[#C9A84C] transition-colors duration-300">070-485 68 25</a>
           </div>
           <div className="text-[10px] uppercase tracking-[0.15em] text-[#444444]">
             © {new Date().getFullYear()} DelSol Skönhetsvård

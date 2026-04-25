@@ -364,8 +364,8 @@ const Contact = () => (
           </div>
           <div className="flex items-start gap-3" data-testid="contact-phone">
             <span className="text-[#C9A84C] shrink-0 mt-0.5">—</span>
-            <a href="tel:+46704856800" className="hover:text-[#C9A84C] transition-colors duration-300">
-              070-485 68 00
+            <a href="tel:+46704856825" className="hover:text-[#C9A84C] transition-colors duration-300">
+              070-485 68 25
             </a>
           </div>
         </div>
@@ -434,8 +434,8 @@ const Footer = () => (
       <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-[10px] uppercase tracking-[0.2em] text-[#666666]">
         <span>Pilgränd 4, Ystad</span>
         <span className="hidden md:block">·</span>
-        <a href="tel:+46704856800" className="hover:text-[#C9A84C] transition-colors duration-300">
-          070-485 68 00
+        <a href="tel:+46704856825" className="hover:text-[#C9A84C] transition-colors duration-300">
+          070-485 68 25
         </a>
       </div>
       <div className="flex flex-col items-center md:items-end gap-1">
