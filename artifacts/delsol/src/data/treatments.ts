@@ -100,7 +100,7 @@ export const treatments: Treatment[] = [
     intro:
       "Fillers är ett av de mest mångsidiga verktygen inom estetisk medicin. Med hyaluronsyra återges volym, konturer formas och hudens naturliga balans återställs — med resultat som varar i månader.",
     description:
-      "Vi använder marknadsledande produkter som Revolax, Stylage och Restylane för att tillföra volym i läppar, kinder, haka och käklinje, reducera mörka ringar under ögonen (tear trough) och forma ansiktets konturer. Oönskade fillers kan tas bort med Hyalase. Vi erbjuder allt från enstaka ml till kompletta lyxpaket med kombinerade botox- och fillerbehandlingar.",
+      "Vi använder marknadsledande produkter som Revolax och Restylane för att tillföra volym i läppar, kinder, haka och käklinje, reducera mörka ringar under ögonen (tear trough) och forma ansiktets konturer. Oönskade fillers kan tas bort med Hyalase. Vi erbjuder allt från enstaka ml till kompletta lyxpaket med kombinerade botox- och fillerbehandlingar.",
     benefits: [
       "Volym i läppar, kinder och haka",
       "Konturering av käklinje och kindben",
