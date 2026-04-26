@@ -258,7 +258,7 @@ const About = () => (
           muted
           loop
           playsInline
-          className="w-full h-full object-cover object-bottom"
+          className="w-full h-full object-cover"
         />
       </motion.div>
     </div>
