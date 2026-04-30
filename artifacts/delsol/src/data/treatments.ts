@@ -180,7 +180,7 @@ export const treatments: Treatment[] = [
     intro:
       "Skinbooster-behandlingar tillför fukt och näring djupt in i huden — och stimulerar din huds egna processer för att bilda kollagen och elastin för varaktiga, strålande resultat.",
     description:
-      "Vi erbjuder fyra ledande skinbooster-produkter: Profhilo återställer nivån av hyaluronsyra, förbättrar hudens struktur, elasticitet och fuktbalans med en tydlig uppstramande verkan. Profhilo Structura ger djupgående strukturellt stöd och är särskilt effektiv för slapp hud på kroppen. Ejal 40 stimulerar hudceller att producera kollagen och elastin för fasthet och smidighet. Ameela är en biostimulator baserad på polynukleotider som förnyar och reparerar huden inifrån. Resultaten syns omedelbart och förbättras ytterligare under veckorna efter behandlingen.",
+      "Vi erbjuder fem ledande skinbooster-produkter: Profhilo återställer nivån av hyaluronsyra, förbättrar hudens struktur, elasticitet och fuktbalans med en tydlig uppstramande verkan. Profhilo Structura ger djupgående strukturellt stöd och är särskilt effektiv för slapp hud på kroppen. Jalupro Super Hydro återfuktar och stärker huden med biomimetiska peptider och hyaluronsyra. Jalupro Young Eye är särskilt utvecklad för den känsliga huden runt ögonen och hjälper till att förbättra lyster och fasthet. Ameela är en biostimulator baserad på polynukleotider som förnyar och reparerar huden inifrån. Resultaten syns omedelbart och förbättras ytterligare under veckorna efter behandlingen.",
     benefits: [
       "Djup återfuktning och lyster inifrån",
       "Stimulering av kollagen och elastin",
@@ -197,10 +197,16 @@ export const treatments: Treatment[] = [
     bokadirektUrl: `${BOKADIREKT_BASE}?sids=199232`,
     services: [
       {
-        name: "Ejal 40",
-        duration: "30 min",
-        price: "2 000 kr",
-        bokadirektUrl: `${BOKA_BASE}/ejal-40-1980274`,
+        name: "Jalupro Super Hydro",
+        duration: "45 min",
+        price: "3 000 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}`,
+      },
+      {
+        name: "Jalupro Young Eye",
+        duration: "45 min",
+        price: "3 000 kr",
+        bokadirektUrl: `${BOKADIREKT_BASE}`,
       },
       {
         name: "Profhilo Structura",
